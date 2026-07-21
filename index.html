@@ -1,1426 +1,2241 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Food Order – Delicious Meals</title>
-  <!-- Bootstrap 5 + Icons -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
-  <style>
-    /* ----- GLOBAL ----- */
-    * { box-sizing: border-box; }
-    body {
-      font-family: 'Segoe UI', system-ui, sans-serif;
-      background: #f8f9fa;
-      color: #1a2332;
-    }
-    .page-section { display: none; animation: fadeIn .3s ease; }
-    .page-section.active { display: block; }
-    @keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FoodOrder – Premium Meals</title>
+    <!-- Bootstrap 5 + Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" />
+    <style>
+        /* ============================================================
+           GLOBAL
+           ============================================================ */
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+            background: #f4f6fb;
+            color: #1e293b;
+        }
+        .page-section {
+            display: none;
+            animation: fadeUp .35s ease forwards;
+        }
+        .page-section.active {
+            display: block;
+        }
+        @keyframes fadeUp {
+            0% {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
 
-    /* ----- NAVBAR ----- */
-    .navbar {
-      background: #ff6b6b !important;
-      box-shadow: 0 2px 12px rgba(255,107,107,0.2);
-    }
-    .navbar-brand {
-      font-weight: 700;
-      font-size: 1.6rem;
-      color: #fff !important;
-    }
-    .navbar-brand i { color: #fff; }
-    .nav-link {
-      color: rgba(255,255,255,0.85) !important;
-      font-weight: 500;
-      border-radius: 8px;
-      transition: .2s;
-    }
-    .nav-link:hover, .nav-link.active {
-      background: rgba(255,255,255,0.15);
-      color: #fff !important;
-    }
-    .cart-badge {
-      background: #fff;
-      color: #ff6b6b;
-      border-radius: 50%;
-      padding: 2px 8px;
-      font-size: 0.7rem;
-      font-weight: 700;
-      margin-left: 4px;
-    }
-    .navbar .btn-outline-light { border-color: rgba(255,255,255,0.5); color: #fff; }
-    .navbar .btn-outline-light:hover { background: #fff; color: #ff6b6b; }
+        /* ============================================================
+           NAVBAR
+           ============================================================ */
+        .navbar-custom {
+            background: #0f172a !important;
+            box-shadow: 0 4px 24px rgba(15, 23, 42, 0.15);
+            padding: 12px 0;
+        }
+        .navbar-custom .navbar-brand {
+            font-weight: 800;
+            font-size: 1.5rem;
+            color: #fff !important;
+            letter-spacing: -0.5px;
+        }
+        .navbar-custom .navbar-brand i {
+            color: #f97316;
+        }
+        .navbar-custom .nav-link {
+            color: rgba(255, 255, 255, 0.75) !important;
+            font-weight: 500;
+            border-radius: 10px;
+            padding: 8px 18px;
+            transition: 0.2s;
+            font-size: 0.95rem;
+        }
+        .navbar-custom .nav-link:hover,
+        .navbar-custom .nav-link.active {
+            background: rgba(255, 255, 255, 0.08);
+            color: #fff !important;
+        }
+        .navbar-custom .nav-link i {
+            margin-right: 6px;
+        }
+        .cart-badge {
+            background: #f97316;
+            color: #fff;
+            border-radius: 50%;
+            padding: 1px 8px;
+            font-size: 0.65rem;
+            font-weight: 700;
+            margin-left: 4px;
+            min-width: 22px;
+            display: inline-block;
+            text-align: center;
+        }
+        .navbar-custom .btn-outline-light {
+            border-color: rgba(255, 255, 255, 0.25);
+            color: #fff;
+            border-radius: 30px;
+            padding: 6px 20px;
+            font-weight: 500;
+        }
+        .navbar-custom .btn-outline-light:hover {
+            background: #f97316;
+            border-color: #f97316;
+            color: #fff;
+        }
 
-    /* ----- HERO ----- */
-    .hero {
-      background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 100%);
-      padding: 80px 0 70px;
-      color: #fff;
-      border-radius: 0 0 40px 40px;
-      margin-bottom: 30px;
-    }
-    .hero h1 { font-weight: 700; font-size: 3.2rem; }
-    .hero .btn-light { border-radius: 40px; padding: 12px 36px; font-weight: 600; }
+        /* User avatar in navbar */
+        .user-avatar {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: #f97316;
+            color: #fff;
+            font-weight: 700;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+        .user-name {
+            color: #fff;
+            font-weight: 500;
+            font-size: 0.95rem;
+            max-width: 100px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
 
-    /* ----- FOOD CARDS ----- */
-    .food-card {
-      border: none;
-      border-radius: 20px;
-      overflow: hidden;
-      box-shadow: 0 6px 20px rgba(0,0,0,0.06);
-      transition: all .25s ease;
-      background: #fff;
-      height: 100%;
-    }
-    .food-card:hover { transform: translateY(-8px); box-shadow: 0 16px 40px rgba(0,0,0,0.1); }
-    .food-card img {
-      height: 200px;
-      object-fit: cover;
-      width: 100%;
-    }
-    .food-card .card-body { padding: 1.5rem; }
-    .food-price {
-      font-weight: 700;
-      color: #ff6b6b;
-      font-size: 1.4rem;
-    }
-    .food-badge {
-      background: #ff6b6b;
-      color: #fff;
-      font-size: 0.7rem;
-      padding: 3px 12px;
-      border-radius: 20px;
-      display: inline-block;
-    }
-    .btn-add-cart {
-      background: #ff6b6b;
-      color: #fff;
-      border-radius: 30px;
-      border: none;
-      padding: 8px 20px;
-      font-weight: 600;
-      transition: .2s;
-    }
-    .btn-add-cart:hover { background: #ee5a24; }
+        /* ============================================================
+           HERO
+           ============================================================ */
+        .hero-section {
+            background: linear-gradient(145deg, #0f172a 0%, #1e293b 100%);
+            padding: 80px 0 70px;
+            color: #fff;
+            border-radius: 0 0 48px 48px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-section::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(249, 115, 22, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .hero-section .container {
+            position: relative;
+            z-index: 1;
+        }
+        .hero-section h1 {
+            font-weight: 800;
+            font-size: 3.4rem;
+            letter-spacing: -1px;
+        }
+        .hero-section h1 span {
+            color: #f97316;
+        }
+        .hero-section .lead {
+            font-size: 1.2rem;
+            opacity: 0.85;
+            max-width: 540px;
+            margin: 0 auto 32px;
+        }
+        .hero-section .btn-hero {
+            background: #f97316;
+            color: #fff;
+            border: none;
+            border-radius: 60px;
+            padding: 14px 44px;
+            font-weight: 600;
+            font-size: 1.05rem;
+            transition: 0.25s;
+            box-shadow: 0 8px 30px rgba(249, 115, 22, 0.35);
+        }
+        .hero-section .btn-hero:hover {
+            background: #ea580c;
+            transform: translateY(-3px);
+            box-shadow: 0 12px 40px rgba(249, 115, 22, 0.45);
+            color: #fff;
+        }
 
-    /* ----- CATEGORY FILTER ----- */
-    .filter-btn {
-      background: transparent;
-      border: 2px solid #ff6b6b;
-      color: #ff6b6b;
-      border-radius: 30px;
-      padding: 8px 24px;
-      font-weight: 600;
-      transition: .2s;
-      margin: 4px;
-    }
-    .filter-btn.active, .filter-btn:hover {
-      background: #ff6b6b;
-      color: #fff;
-    }
+        /* ============================================================
+           FOOD CARDS
+           ============================================================ */
+        .food-card {
+            border: none;
+            border-radius: 20px;
+            overflow: hidden;
+            background: #fff;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+            transition: all 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+        .food-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 48px rgba(0, 0, 0, 0.08);
+        }
+        .food-card .card-img-top {
+            height: 210px;
+            object-fit: cover;
+            background: #eef2f6;
+        }
+        .food-card .card-body {
+            padding: 1.5rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .food-card .card-title {
+            font-weight: 700;
+            font-size: 1.1rem;
+            margin-bottom: 6px;
+        }
+        .food-card .card-text {
+            color: #64748b;
+            font-size: 0.9rem;
+            flex: 1;
+            margin-bottom: 14px;
+        }
+        .food-price {
+            font-weight: 700;
+            color: #f97316;
+            font-size: 1.3rem;
+        }
+        .food-badge {
+            background: #f97316;
+            color: #fff;
+            font-size: 0.65rem;
+            font-weight: 600;
+            padding: 4px 14px;
+            border-radius: 30px;
+            letter-spacing: 0.3px;
+        }
+        .btn-add-cart {
+            background: #f97316;
+            color: #fff;
+            border: none;
+            border-radius: 40px;
+            padding: 8px 22px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: 0.2s;
+        }
+        .btn-add-cart:hover {
+            background: #ea580c;
+            color: #fff;
+            transform: scale(1.03);
+        }
+        .btn-add-cart:active {
+            transform: scale(0.95);
+        }
 
-    /* ----- CART MODAL ----- */
-    .cart-modal {
-      position: fixed;
-      top: 0;
-      right: -420px;
-      width: 400px;
-      height: 100%;
-      background: #fff;
-      box-shadow: -5px 0 20px rgba(0,0,0,0.15);
-      transition: right .3s;
-      z-index: 1050;
-      padding: 25px;
-      display: flex;
-      flex-direction: column;
-    }
-    .cart-modal.active { right: 0; }
-    .cart-item {
-      display: flex;
-      gap: 15px;
-      align-items: center;
-      border-bottom: 1px solid #eee;
-      padding: 12px 0;
-    }
-    .cart-item img {
-      width: 60px;
-      height: 60px;
-      object-fit: cover;
-      border-radius: 10px;
-    }
-    .cart-item-details { flex: 1; }
-    .cart-item-title { font-weight: 600; }
-    .cart-item-price { color: #ff6b6b; }
-    .quantity-btn {
-      background: #f1f3f5;
-      border: none;
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
-      font-weight: 700;
-    }
-    .quantity-btn:hover { background: #e9ecef; }
-    .cart-total { font-size: 1.4rem; font-weight: 700; color: #1a2332; }
-    .btn-checkout {
-      background: #ff6b6b;
-      color: #fff;
-      border: none;
-      padding: 14px;
-      border-radius: 40px;
-      font-weight: 600;
-      width: 100%;
-    }
-    .btn-checkout:hover { background: #ee5a24; }
+        /* ============================================================
+           CATEGORY FILTERS
+           ============================================================ */
+        .filter-btn {
+            background: transparent;
+            border: 2px solid #e2e8f0;
+            color: #475569;
+            border-radius: 40px;
+            padding: 8px 26px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: 0.2s;
+            margin: 4px 6px 4px 0;
+        }
+        .filter-btn:hover {
+            border-color: #f97316;
+            color: #f97316;
+        }
+        .filter-btn.active {
+            background: #f97316;
+            border-color: #f97316;
+            color: #fff;
+            box-shadow: 0 4px 16px rgba(249, 115, 22, 0.25);
+        }
 
-    /* ----- AUTH CARDS ----- */
-    .auth-card {
-      max-width: 460px;
-      margin: 0 auto;
-      border: none;
-      border-radius: 24px;
-      box-shadow: 0 12px 40px rgba(0,0,0,0.08);
-    }
-    .auth-card .card-body { padding: 2.5rem; }
-    .auth-card .form-control {
-      border-radius: 12px;
-      padding: 12px 16px;
-      border: 2px solid #e9ecef;
-    }
-    .auth-card .form-control:focus {
-      border-color: #ff6b6b;
-      box-shadow: none;
-    }
-    .auth-card .btn-primary {
-      background: #ff6b6b;
-      border: none;
-      border-radius: 40px;
-      padding: 12px;
-      font-weight: 600;
-    }
-    .auth-card .btn-primary:hover { background: #ee5a24; }
+        /* ============================================================
+           CART MODAL (slide-in)
+           ============================================================ */
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(15, 23, 42, 0.5);
+            z-index: 1049;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.3s;
+        }
+        .cart-overlay.show {
+            opacity: 1;
+            pointer-events: all;
+        }
+        .cart-modal {
+            position: fixed;
+            top: 0;
+            right: -440px;
+            width: 420px;
+            max-width: 100vw;
+            height: 100%;
+            background: #fff;
+            box-shadow: -8px 0 40px rgba(0, 0, 0, 0.12);
+            transition: right 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+            z-index: 1050;
+            padding: 28px 24px;
+            display: flex;
+            flex-direction: column;
+        }
+        .cart-modal.active {
+            right: 0;
+        }
+        .cart-modal .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            border-bottom: 2px solid #f1f5f9;
+        }
+        .cart-modal .cart-header h5 {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin: 0;
+        }
+        .cart-modal .cart-header .btn-close-cart {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: #94a3b8;
+            transition: 0.2s;
+            padding: 4px 8px;
+        }
+        .cart-modal .cart-header .btn-close-cart:hover {
+            color: #1e293b;
+            transform: rotate(90deg);
+        }
 
-    /* ----- DASHBOARD / ADMIN ----- */
-    .stat-card {
-      background: #fff;
-      border-radius: 16px;
-      padding: 20px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
-      border-left: 6px solid #ff6b6b;
-      transition: .2s;
-    }
-    .stat-card:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.06); }
-    .stat-card .stat-number { font-size: 2rem; font-weight: 700; color: #1a2332; }
-    .stat-card .stat-label { color: #6c7a8a; font-size: 0.9rem; }
+        .cart-item {
+            display: flex;
+            gap: 14px;
+            align-items: center;
+            padding: 14px 0;
+            border-bottom: 1px solid #f1f5f9;
+        }
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+        .cart-item img {
+            width: 56px;
+            height: 56px;
+            object-fit: cover;
+            border-radius: 12px;
+            background: #f1f5f9;
+            flex-shrink: 0;
+        }
+        .cart-item-details {
+            flex: 1;
+            min-width: 0;
+        }
+        .cart-item-title {
+            font-weight: 600;
+            font-size: 0.95rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .cart-item-price {
+            color: #f97316;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        .quantity-btn {
+            background: #f1f5f9;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: 0.15s;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #1e293b;
+        }
+        .quantity-btn:hover {
+            background: #e2e8f0;
+        }
+        .quantity-btn:active {
+            transform: scale(0.9);
+        }
+        .qty-display {
+            font-weight: 600;
+            min-width: 28px;
+            text-align: center;
+        }
+        .remove-item-btn {
+            background: none;
+            border: none;
+            color: #94a3b8;
+            padding: 4px 8px;
+            transition: 0.2s;
+            font-size: 1rem;
+        }
+        .remove-item-btn:hover {
+            color: #ef4444;
+        }
 
-    .status-badge {
-      padding: 4px 14px;
-      border-radius: 30px;
-      font-size: 0.75rem;
-      font-weight: 600;
-    }
-    .status-pending { background: #fff3cd; color: #856404; }
-    .status-processing { background: #cce5ff; color: #004085; }
-    .status-completed { background: #d4edda; color: #155724; }
-    .status-cancelled { background: #f8d7da; color: #721c24; }
+        .cart-footer {
+            border-top: 2px solid #f1f5f9;
+            padding-top: 18px;
+            margin-top: auto;
+        }
+        .cart-total {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #0f172a;
+        }
+        .btn-checkout-cart {
+            background: #f97316;
+            color: #fff;
+            border: none;
+            padding: 14px;
+            border-radius: 60px;
+            font-weight: 600;
+            width: 100%;
+            transition: 0.2s;
+        }
+        .btn-checkout-cart:hover {
+            background: #ea580c;
+            color: #fff;
+        }
+        .btn-clear-cart {
+            background: transparent;
+            border: 2px solid #e2e8f0;
+            color: #475569;
+            border-radius: 60px;
+            padding: 10px;
+            font-weight: 500;
+            width: 100%;
+            transition: 0.2s;
+        }
+        .btn-clear-cart:hover {
+            border-color: #ef4444;
+            color: #ef4444;
+            background: #fef2f2;
+        }
 
-    .admin-link-card {
-      background: #fff;
-      border-radius: 16px;
-      padding: 30px;
-      text-align: center;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
-      transition: .2s;
-      text-decoration: none;
-      color: #1a2332;
-    }
-    .admin-link-card:hover { transform: translateY(-5px); box-shadow: 0 8px 25px rgba(0,0,0,0.08); }
-    .admin-link-card i { font-size: 2.5rem; color: #ff6b6b; }
-    .admin-link-card h5 { margin-top: 12px; }
+        /* ============================================================
+           AUTH CARDS
+           ============================================================ */
+        .auth-card {
+            max-width: 480px;
+            margin: 0 auto;
+            border: none;
+            border-radius: 28px;
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.06);
+            background: #fff;
+        }
+        .auth-card .card-body {
+            padding: 2.5rem 2.5rem 2.8rem;
+        }
+        .auth-card .form-control {
+            border-radius: 14px;
+            padding: 14px 18px;
+            border: 2px solid #e2e8f0;
+            font-size: 0.95rem;
+            transition: 0.2s;
+        }
+        .auth-card .form-control:focus {
+            border-color: #f97316;
+            box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.1);
+        }
+        .auth-card .form-label {
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #334155;
+        }
+        .auth-card .btn-primary {
+            background: #f97316;
+            border: none;
+            border-radius: 60px;
+            padding: 14px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: 0.2s;
+        }
+        .auth-card .btn-primary:hover {
+            background: #ea580c;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(249, 115, 22, 0.3);
+        }
+        .auth-card .auth-link {
+            color: #f97316;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .auth-card .auth-link:hover {
+            color: #ea580c;
+            text-decoration: underline;
+        }
 
-    /* ----- TOAST ----- */
-    .toast-container {
-      position: fixed;
-      bottom: 20px;
-      right: 20px;
-      z-index: 9999;
-    }
-    .toast-custom {
-      background: #1a2332;
-      color: #fff;
-      border-radius: 14px;
-      padding: 14px 24px;
-      margin-bottom: 12px;
-      box-shadow: 0 8px 30px rgba(0,0,0,0.15);
-      animation: slideIn .3s ease;
-      border-left: 6px solid #ff6b6b;
-    }
-    .toast-custom.success { border-left-color: #28a745; }
-    .toast-custom.danger { border-left-color: #dc3545; }
-    @keyframes slideIn {
-      from { transform: translateX(40px); opacity:0; }
-      to { transform: translateX(0); opacity:1; }
-    }
+        /* ============================================================
+           ORDER CARDS
+           ============================================================ */
+        .order-card {
+            background: #fff;
+            border-radius: 18px;
+            padding: 22px 24px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+            margin-bottom: 16px;
+            transition: 0.2s;
+            border-left: 5px solid #f97316;
+        }
+        .order-card:hover {
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.06);
+        }
+        .order-card .order-id {
+            font-weight: 700;
+            font-size: 1.05rem;
+        }
+        .order-card .order-meta {
+            color: #64748b;
+            font-size: 0.85rem;
+        }
 
-    /* ----- ORDER CARD ----- */
-    .order-card {
-      background: #fff;
-      border-radius: 16px;
-      padding: 20px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.04);
-      margin-bottom: 16px;
-    }
+        .status-badge {
+            padding: 4px 16px;
+            border-radius: 40px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            letter-spacing: 0.3px;
+            display: inline-block;
+        }
+        .status-pending {
+            background: #fef9c3;
+            color: #854d0e;
+        }
+        .status-processing {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+        .status-completed {
+            background: #d1fae5;
+            color: #065f46;
+        }
+        .status-cancelled {
+            background: #fecaca;
+            color: #991b1b;
+        }
 
-    /* ----- RESPONSIVE ----- */
-    @media (max-width: 768px) {
-      .hero h1 { font-size: 2.5rem; }
-      .cart-modal { width: 100%; right: -100%; }
-    }
-  </style>
+        /* ============================================================
+           ADMIN
+           ============================================================ */
+        .stat-card {
+            background: #fff;
+            border-radius: 18px;
+            padding: 22px 24px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+            border-left: 5px solid #f97316;
+            transition: 0.2s;
+        }
+        .stat-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.06);
+        }
+        .stat-card .stat-number {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #0f172a;
+            line-height: 1.2;
+        }
+        .stat-card .stat-label {
+            color: #64748b;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .stat-card .stat-icon {
+            font-size: 2rem;
+            color: #f97316;
+            opacity: 0.3;
+        }
+
+        .admin-link-card {
+            background: #fff;
+            border-radius: 18px;
+            padding: 32px 20px;
+            text-align: center;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+            transition: 0.25s;
+            text-decoration: none;
+            color: #1e293b;
+            display: block;
+            border: 2px solid transparent;
+        }
+        .admin-link-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 12px 36px rgba(0, 0, 0, 0.06);
+            border-color: #f97316;
+            color: #1e293b;
+        }
+        .admin-link-card i {
+            font-size: 2.8rem;
+            color: #f97316;
+        }
+        .admin-link-card h5 {
+            margin-top: 12px;
+            font-weight: 600;
+        }
+
+        .admin-section {
+            background: #fff;
+            border-radius: 20px;
+            padding: 24px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
+        }
+
+        /* ============================================================
+           TOASTS
+           ============================================================ */
+        .toast-container-custom {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            z-index: 9999;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            max-width: 380px;
+            width: 100%;
+        }
+        .toast-custom {
+            background: #0f172a;
+            color: #fff;
+            border-radius: 16px;
+            padding: 16px 22px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
+            animation: slideInRight 0.35s ease forwards;
+            border-left: 6px solid #f97316;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+        .toast-custom.success {
+            border-left-color: #22c55e;
+        }
+        .toast-custom.danger {
+            border-left-color: #ef4444;
+        }
+        .toast-custom.warning {
+            border-left-color: #f59e0b;
+        }
+        .toast-custom i {
+            font-size: 1.4rem;
+            flex-shrink: 0;
+        }
+        @keyframes slideInRight {
+            0% {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        .toast-custom.removing {
+            animation: slideOutRight 0.3s ease forwards;
+        }
+        @keyframes slideOutRight {
+            0% {
+                opacity: 1;
+                transform: translateX(0);
+            }
+            100% {
+                opacity: 0;
+                transform: translateX(40px);
+            }
+        }
+
+        /* ============================================================
+           RESPONSIVE
+           ============================================================ */
+        @media (max-width: 992px) {
+            .hero-section h1 {
+                font-size: 2.6rem;
+            }
+            .hero-section {
+                padding: 60px 0 50px;
+            }
+        }
+        @media (max-width: 768px) {
+            .hero-section h1 {
+                font-size: 2.1rem;
+            }
+            .hero-section .lead {
+                font-size: 1rem;
+            }
+            .cart-modal {
+                width: 100%;
+                right: -100%;
+                padding: 20px 18px;
+            }
+            .cart-modal.active {
+                right: 0;
+            }
+            .auth-card .card-body {
+                padding: 2rem 1.5rem;
+            }
+            .navbar-custom .navbar-brand {
+                font-size: 1.2rem;
+            }
+            .navbar-custom .nav-link {
+                padding: 6px 14px;
+                font-size: 0.9rem;
+            }
+            .food-card .card-img-top {
+                height: 170px;
+            }
+            .admin-link-card {
+                padding: 24px 16px;
+            }
+        }
+        @media (max-width: 576px) {
+            .hero-section h1 {
+                font-size: 1.8rem;
+            }
+            .hero-section .btn-hero {
+                padding: 12px 32px;
+                font-size: 0.95rem;
+            }
+            .filter-btn {
+                padding: 6px 18px;
+                font-size: 0.8rem;
+                margin: 3px 4px 3px 0;
+            }
+        }
+
+        /* ============================================================
+           UTILITY
+           ============================================================ */
+        .text-orange {
+            color: #f97316;
+        }
+        .bg-orange {
+            background: #f97316;
+        }
+        .border-orange {
+            border-color: #f97316 !important;
+        }
+        .fw-700 {
+            font-weight: 700;
+        }
+        .gap-2 {
+            gap: 8px;
+        }
+        .gap-3 {
+            gap: 16px;
+        }
+        .cursor-pointer {
+            cursor: pointer;
+        }
+        .no-orders-placeholder {
+            text-align: center;
+            padding: 60px 20px;
+            color: #94a3b8;
+        }
+        .no-orders-placeholder i {
+            font-size: 4rem;
+            display: block;
+            margin-bottom: 16px;
+            opacity: 0.4;
+        }
+        .no-orders-placeholder h5 {
+            color: #475569;
+        }
+
+        /* Scrollable cart items */
+        .cart-items-scroll {
+            flex: 1;
+            overflow-y: auto;
+            padding-right: 4px;
+            margin-bottom: 12px;
+        }
+        .cart-items-scroll::-webkit-scrollbar {
+            width: 4px;
+        }
+        .cart-items-scroll::-webkit-scrollbar-track {
+            background: #f1f5f9;
+            border-radius: 10px;
+        }
+        .cart-items-scroll::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 10px;
+        }
+
+        /* Food form inline */
+        .food-form-container {
+            background: #f8fafc;
+            border-radius: 18px;
+            padding: 24px;
+            margin-top: 20px;
+            border: 2px dashed #e2e8f0;
+            transition: 0.3s;
+        }
+        .food-form-container .form-control,
+        .food-form-container .form-select {
+            border-radius: 12px;
+            border: 2px solid #e2e8f0;
+            padding: 10px 16px;
+        }
+        .food-form-container .form-control:focus,
+        .food-form-container .form-select:focus {
+            border-color: #f97316;
+            box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.08);
+        }
+        .food-form-container .btn-primary {
+            background: #f97316;
+            border: none;
+            border-radius: 40px;
+            padding: 10px 32px;
+            font-weight: 600;
+        }
+        .food-form-container .btn-primary:hover {
+            background: #ea580c;
+        }
+        .food-form-container .btn-secondary {
+            border-radius: 40px;
+            padding: 10px 32px;
+            font-weight: 600;
+        }
+
+        /* Checkout */
+        .checkout-summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 6px 0;
+            font-size: 0.95rem;
+            border-bottom: 1px dashed #f1f5f9;
+        }
+        .checkout-summary-item:last-child {
+            border-bottom: none;
+        }
+        .checkout-total {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #0f172a;
+            padding-top: 12px;
+            border-top: 2px solid #e2e8f0;
+        }
+
+        /* Table styling */
+        .table-admin th {
+            font-weight: 600;
+            color: #475569;
+            border-bottom: 2px solid #e2e8f0;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        .table-admin td {
+            vertical-align: middle;
+            font-size: 0.9rem;
+        }
+        .table-admin img {
+            border-radius: 8px;
+        }
+        .table-admin .form-select-sm {
+            border-radius: 30px;
+            font-size: 0.75rem;
+            padding: 4px 24px 4px 12px;
+            width: auto;
+            min-width: 120px;
+        }
+    </style>
 </head>
 <body>
 
-<!-- ============================================ -->
-<!-- TOAST CONTAINER                              -->
-<!-- ============================================ -->
-<div class="toast-container" id="toastContainer"></div>
+    <!-- ============================================================
+    TOAST CONTAINER
+    ============================================================ -->
+    <div class="toast-container-custom" id="toastContainer"></div>
 
-<!-- ============================================ -->
-<!-- NAVIGATION                                   -->
-<!-- ============================================ -->
-<nav class="navbar navbar-expand-lg sticky-top">
-  <div class="container">
-    <a class="navbar-brand" href="#"><i class="bi bi-shop me-2"></i>FoodOrder</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-      <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarNav">
-      <ul class="navbar-nav ms-auto align-items-lg-center">
-        <li class="nav-item"><a class="nav-link active" data-page="home" href="#">Home</a></li>
-        <li class="nav-item"><a class="nav-link" data-page="menu" href="#">Menu</a></li>
-        <li class="nav-item" id="ordersNav"><a class="nav-link" data-page="orders" href="#">My Orders</a></li>
-        <li class="nav-item" id="adminNav"><a class="nav-link" data-page="admin" href="#">Admin</a></li>
-        <li class="nav-item" id="profileNav"><a class="nav-link" data-page="profile" href="#">Profile</a></li>
-        <li class="nav-item" id="authButtons">
-          <a class="nav-link" data-page="login" href="#"><i class="bi bi-box-arrow-in-right"></i> Login</a>
-          <a class="nav-link" data-page="register" href="#">Register</a>
-        </li>
-        <li class="nav-item" id="userMenu" style="display:none;">
-          <div class="d-flex align-items-center gap-2">
-            <span class="bg-light rounded-circle px-2 py-1 text-dark fw-bold" id="userAvatar">JD</span>
-            <span class="fw-semibold text-light" id="userNameDisplay">John</span>
-            <a class="nav-link" id="logoutBtn" href="#" style="color:#f8d7da !important;"><i class="bi bi-box-arrow-right"></i></a>
-          </div>
-        </li>
-        <li class="nav-item">
-          <a class="nav-link" id="cartIcon" href="#" style="position:relative;">
-            <i class="bi bi-cart3 fs-5"></i>
-            <span class="cart-badge" id="cartCount">0</span>
-          </a>
-        </li>
-      </ul>
-    </div>
-  </div>
-</nav>
+    <!-- ============================================================
+    CART OVERLAY
+    ============================================================ -->
+    <div class="cart-overlay" id="cartOverlay"></div>
 
-<!-- ============================================ -->
-<!-- PAGE: HOME                                   -->
-<!-- ============================================ -->
-<section class="page-section active" id="page-home">
-  <div class="hero">
-    <div class="container text-center">
-      <h1>Delicious Food, Delivered</h1>
-      <p class="lead mb-4">Order your favorite meals from our curated menu. Fresh, tasty, and fast.</p>
-      <a href="#" data-page="menu" class="btn btn-light btn-lg">Browse Menu</a>
-    </div>
-  </div>
-  <div class="container">
-    <h2 class="mb-4">Featured Items</h2>
-    <div class="row g-4" id="featuredItems"></div>
-  </div>
-</section>
+    <!-- ============================================================
+    NAVIGATION
+    ============================================================ -->
+    <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#"><i class="bi bi-shop me-2"></i>FoodOrder</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" style="border-color:rgba(255,255,255,0.2);">
+                <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-lg-center gap-1">
+                    <li class="nav-item"><a class="nav-link active" data-page="home" href="#"><i class="bi bi-house"></i>Home</a></li>
+                    <li class="nav-item"><a class="nav-link" data-page="menu" href="#"><i class="bi bi-grid"></i>Menu</a></li>
+                    <li class="nav-item" id="ordersNav" style="display:none;"><a class="nav-link" data-page="orders" href="#"><i class="bi bi-box"></i>Orders</a></li>
+                    <li class="nav-item" id="adminNav" style="display:none;"><a class="nav-link" data-page="admin" href="#"><i class="bi bi-speedometer2"></i>Admin</a></li>
+                    <li class="nav-item" id="profileNav" style="display:none;"><a class="nav-link" data-page="profile" href="#"><i class="bi bi-person"></i>Profile</a></li>
 
-<!-- ============================================ -->
-<!-- PAGE: MENU                                   -->
-<!-- ============================================ -->
-<section class="page-section" id="page-menu">
-  <div class="container py-4">
-    <h2 class="mb-3">Our Menu</h2>
-    <div class="mb-4" id="categoryFilters">
-      <button class="filter-btn active" data-filter="all">All</button>
-      <button class="filter-btn" data-filter="appetizer">Appetizers</button>
-      <button class="filter-btn" data-filter="main">Main Course</button>
-      <button class="filter-btn" data-filter="dessert">Desserts</button>
-      <button class="filter-btn" data-filter="drink">Drinks</button>
-    </div>
-    <div class="row g-4" id="menuItems"></div>
-  </div>
-</section>
+                    <!-- Auth buttons (logged out) -->
+                    <li class="nav-item" id="authButtons">
+                        <a class="nav-link" data-page="login" href="#"><i class="bi bi-box-arrow-in-right"></i>Login</a>
+                        <a class="nav-link" data-page="register" href="#"><i class="bi bi-person-plus"></i>Register</a>
+                    </li>
 
-<!-- ============================================ -->
-<!-- PAGE: ORDERS                                 -->
-<!-- ============================================ -->
-<section class="page-section" id="page-orders">
-  <div class="container py-4">
-    <h2 class="mb-4">My Orders</h2>
-    <div id="ordersList"></div>
-  </div>
-</section>
+                    <!-- User menu (logged in) -->
+                    <li class="nav-item" id="userMenu" style="display:none;">
+                        <div class="d-flex align-items-center gap-2 ms-2">
+                            <span class="user-avatar" id="userAvatar">JD</span>
+                            <span class="user-name d-none d-sm-inline" id="userNameDisplay">John</span>
+                            <a class="nav-link" id="logoutBtn" href="#" style="color:rgba(255,255,255,0.5) !important;padding:4px 8px;" title="Logout"><i class="bi bi-box-arrow-right"></i></a>
+                        </div>
+                    </li>
 
-<!-- ============================================ -->
-<!-- PAGE: PROFILE                                -->
-<!-- ============================================ -->
-<section class="page-section" id="page-profile">
-  <div class="container py-4">
-    <div class="auth-card card">
-      <div class="card-body">
-        <h3 class="fw-bold text-center mb-4">My Profile</h3>
-        <form id="profileForm">
-          <div class="mb-3">
-            <label class="form-label">Full Name</label>
-            <input type="text" class="form-control" id="profileName" required />
-          </div>
-          <div class="mb-3">
-            <label class="form-label">Email</label>
-            <input type="email" class="form-control" id="profileEmail" disabled />
-            <small class="text-muted">Email cannot be changed.</small>
-          </div>
-          <div class="mb-3">
-            <label class="form-label">Address</label>
-            <textarea class="form-control" id="profileAddress" rows="2"></textarea>
-          </div>
-          <div class="mb-3">
-            <label class="form-label">Phone</label>
-            <input type="tel" class="form-control" id="profilePhone" />
-          </div>
-          <button type="submit" class="btn btn-primary w-100">Update Profile</button>
-        </form>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================ -->
-<!-- PAGE: LOGIN                                  -->
-<!-- ============================================ -->
-<section class="page-section" id="page-login">
-  <div class="container py-5">
-    <div class="auth-card card">
-      <div class="card-body">
-        <h3 class="fw-bold text-center mb-4">Welcome Back</h3>
-        <form id="loginForm">
-          <div class="mb-3">
-            <label class="form-label">Email</label>
-            <input type="email" class="form-control" id="loginEmail" placeholder="you@example.com" required />
-          </div>
-          <div class="mb-3">
-            <label class="form-label">Password</label>
-            <input type="password" class="form-control" id="loginPassword" placeholder="••••••••" required />
-          </div>
-          <button type="submit" class="btn btn-primary w-100">Sign In</button>
-        </form>
-        <p class="text-center mt-3">Don't have an account? <a href="#" data-page="register" class="text-decoration-none fw-bold" style="color:#ff6b6b;">Register</a></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================ -->
-<!-- PAGE: REGISTER                               -->
-<!-- ============================================ -->
-<section class="page-section" id="page-register">
-  <div class="container py-5">
-    <div class="auth-card card">
-      <div class="card-body">
-        <h3 class="fw-bold text-center mb-4">Create Account</h3>
-        <form id="registerForm">
-          <div class="mb-3">
-            <label class="form-label">Full Name</label>
-            <input type="text" class="form-control" id="regName" placeholder="John Doe" required />
-          </div>
-          <div class="mb-3">
-            <label class="form-label">Email</label>
-            <input type="email" class="form-control" id="regEmail" placeholder="you@example.com" required />
-          </div>
-          <div class="mb-3">
-            <label class="form-label">Password</label>
-            <input type="password" class="form-control" id="regPassword" placeholder="Min 6 chars" required />
-          </div>
-          <div class="mb-3">
-            <label class="form-label">Address</label>
-            <textarea class="form-control" id="regAddress" rows="2"></textarea>
-          </div>
-          <div class="mb-3">
-            <label class="form-label">Phone</label>
-            <input type="tel" class="form-control" id="regPhone" />
-          </div>
-          <button type="submit" class="btn btn-primary w-100">Create Account</button>
-        </form>
-        <p class="text-center mt-3">Already a member? <a href="#" data-page="login" class="text-decoration-none fw-bold" style="color:#ff6b6b;">Login</a></p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================ -->
-<!-- PAGE: CHECKOUT                               -->
-<!-- ============================================ -->
-<section class="page-section" id="page-checkout">
-  <div class="container py-4">
-    <div class="row justify-content-center">
-      <div class="col-lg-8">
-        <div class="card border-0 shadow-sm rounded-4">
-          <div class="card-body p-4">
-            <h3 class="fw-bold mb-4">Checkout</h3>
-            <div id="checkoutContent"></div>
-          </div>
+                    <!-- Cart icon -->
+                    <li class="nav-item">
+                        <a class="nav-link" id="cartIcon" href="#" style="position:relative; padding:8px 14px;">
+                            <i class="bi bi-cart3 fs-5"></i>
+                            <span class="cart-badge" id="cartCount">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
         </div>
-      </div>
-    </div>
-  </div>
-</section>
+    </nav>
 
-<!-- ============================================ -->
-<!-- PAGE: ORDER SUCCESS                          -->
-<!-- ============================================ -->
-<section class="page-section" id="page-orderSuccess">
-  <div class="container py-5 text-center">
-    <div class="card border-0 shadow-sm rounded-4 p-5">
-      <i class="bi bi-check-circle-fill text-success display-1"></i>
-      <h2 class="mt-3">Order Placed!</h2>
-      <p class="lead">Thank you for your order. You can track it in your orders.</p>
-      <a href="#" data-page="orders" class="btn btn-primary rounded-pill px-4">View My Orders</a>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================ -->
-<!-- PAGE: ADMIN (Dashboard + Management)         -->
-<!-- ============================================ -->
-<section class="page-section" id="page-admin">
-  <div class="container py-4">
-    <h2 class="mb-4">Admin Dashboard</h2>
-    <!-- Stats -->
-    <div class="row g-4 mb-4" id="adminStats"></div>
-    <!-- Admin links -->
-    <div class="row g-4 mb-4">
-      <div class="col-md-4"><a href="#" class="admin-link-card" onclick="showAdminSection('food')"><i class="bi bi-egg-fried"></i><h5>Manage Food</h5></a></div>
-      <div class="col-md-4"><a href="#" class="admin-link-card" onclick="showAdminSection('orders')"><i class="bi bi-list-ul"></i><h5>Manage Orders</h5></a></div>
-      <div class="col-md-4"><a href="#" class="admin-link-card" onclick="showAdminSection('users')"><i class="bi bi-people"></i><h5>Manage Users</h5></a></div>
-    </div>
-    <!-- Admin sections -->
-    <div id="adminFoodSection" class="mt-3" style="display:none;">
-      <div class="d-flex justify-content-between align-items-center mb-3">
-        <h4>Food Items</h4>
-        <button class="btn btn-primary btn-sm" onclick="openFoodForm()"><i class="bi bi-plus"></i> Add Food</button>
-      </div>
-      <div class="table-responsive">
-        <table class="table table-hover" id="foodTable">
-          <thead><tr><th>Image</th><th>Name</th><th>Price</th><th>Category</th><th>Featured</th><th>Active</th><th>Actions</th></tr></thead>
-          <tbody id="foodTableBody"></tbody>
-        </table>
-      </div>
-      <!-- Food Form Modal (inline) -->
-      <div id="foodFormContainer" style="display:none; background:#f8f9fa; padding:20px; border-radius:16px; margin-top:16px;">
-        <h5 id="foodFormTitle">Add Food</h5>
-        <form id="foodForm">
-          <input type="hidden" id="foodFormId" />
-          <div class="row g-3">
-            <div class="col-md-6">
-              <label class="form-label">Name *</label>
-              <input type="text" class="form-control" id="foodFormName" required />
+    <!-- ============================================================
+    PAGE: HOME
+    ============================================================ -->
+    <section class="page-section active" id="page-home">
+        <div class="hero-section">
+            <div class="container text-center">
+                <h1>Delicious <span>Meals</span>,<br />Delivered Fresh</h1>
+                <p class="lead">Order your favorite dishes from our curated menu. <br class="d-none d-sm-block" />Prepared with love, delivered to your door.</p>
+                <a href="#" data-page="menu" class="btn btn-hero"><i class="bi bi-arrow-right me-2"></i>Browse Menu</a>
             </div>
-            <div class="col-md-6">
-              <label class="form-label">Price ($) *</label>
-              <input type="number" class="form-control" id="foodFormPrice" step="0.01" required />
-            </div>
-            <div class="col-md-6">
-              <label class="form-label">Category</label>
-              <select class="form-select" id="foodFormCategory">
-                <option value="appetizer">Appetizer</option>
-                <option value="main">Main Course</option>
-                <option value="dessert">Dessert</option>
-                <option value="drink">Drink</option>
-              </select>
-            </div>
-            <div class="col-md-6">
-              <label class="form-label">Image URL</label>
-              <input type="text" class="form-control" id="foodFormImage" placeholder="https://... or leave empty" />
-            </div>
-            <div class="col-md-12">
-              <label class="form-label">Description</label>
-              <textarea class="form-control" id="foodFormDesc" rows="2"></textarea>
-            </div>
-            <div class="col-md-6">
-              <div class="form-check"><input class="form-check-input" type="checkbox" id="foodFormFeatured" /> <label class="form-check-label">Featured</label></div>
-            </div>
-            <div class="col-md-6">
-              <div class="form-check"><input class="form-check-input" type="checkbox" id="foodFormActive" checked /> <label class="form-check-label">Active</label></div>
-            </div>
-            <div class="col-12">
-              <button type="submit" class="btn btn-primary">Save Food</button>
-              <button type="button" class="btn btn-secondary" onclick="closeFoodForm()">Cancel</button>
-            </div>
-          </div>
-        </form>
-      </div>
-    </div>
-
-    <div id="adminOrdersSection" class="mt-3" style="display:none;">
-      <h4>All Orders</h4>
-      <div class="table-responsive">
-        <table class="table table-hover" id="adminOrdersTable">
-          <thead><tr><th>Order #</th><th>Customer</th><th>Total</th><th>Status</th><th>Payment</th><th>Date</th><th>Actions</th></tr></thead>
-          <tbody id="adminOrdersBody"></tbody>
-        </table>
-      </div>
-    </div>
-
-    <div id="adminUsersSection" class="mt-3" style="display:none;">
-      <h4>Users</h4>
-      <div class="table-responsive">
-        <table class="table table-hover" id="adminUsersTable">
-          <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Role</th><th>Actions</th></tr></thead>
-          <tbody id="adminUsersBody"></tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============================================ -->
-<!-- CART MODAL                                   -->
-<!-- ============================================ -->
-<div class="cart-modal" id="cartModal">
-  <div class="d-flex justify-content-between align-items-center mb-3">
-    <h5 class="fw-bold">Your Cart</h5>
-    <button class="btn-close" id="closeCartBtn"></button>
-  </div>
-  <div id="cartItems" style="flex:1; overflow-y:auto;"></div>
-  <div class="border-top pt-3">
-    <div class="d-flex justify-content-between cart-total">
-      <span>Total:</span>
-      <span id="cartTotalPrice">$0.00</span>
-    </div>
-    <button class="btn-checkout mt-3" id="checkoutBtn">Proceed to Checkout</button>
-    <button class="btn btn-outline-secondary w-100 mt-2" id="clearCartBtn">Clear Cart</button>
-  </div>
-</div>
-
-<!-- ============================================ -->
-<!-- FOOTER                                       -->
-<!-- ============================================ -->
-<footer class="bg-dark text-light py-4 mt-5">
-  <div class="container text-center">
-    <p>&copy; 2026 FoodOrder. All rights reserved.</p>
-  </div>
-</footer>
-
-<!-- ============================================ -->
-<!-- BOOTSTRAP JS                                 -->
-<!-- ============================================ -->
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js">
-</script>
-
-<!-- ============================================ -->
-<!-- APPLICATION LOGIC                            -->
-<!-- ============================================ -->
-<script>
-  // ============================================================
-  // 1. DATA LAYER
-  // ============================================================
-  const STORE = {
-    foods: 'food_data',
-    users: 'food_users',
-    orders: 'food_orders',
-    cart: 'food_cart',
-    currentUser: 'food_currentUser'
-  };
-
-  function getData(key) {
-    const data = localStorage.getItem(key);
-    return data ? JSON.parse(data) : [];
-  }
-
-  function setData(key, data) {
-    localStorage.setItem(key, JSON.stringify(data));
-  }
-
-  function getNextId(arr) {
-    if (arr.length === 0) return 1;
-    return Math.max(...arr.map(item => item.id || 0)) + 1;
-  }
-
-  function getCurrentUser() {
-    const user = localStorage.getItem(STORE.currentUser);
-    return user ? JSON.parse(user) : null;
-  }
-
-  function setCurrentUser(user) {
-    localStorage.setItem(STORE.currentUser, JSON.stringify(user));
-  }
-
-  // ============================================================
-  // 2. SEED DATA
-  // ============================================================
-  function seedData() {
-    let foods = getData(STORE.foods);
-    if (foods.length === 0) {
-      foods = [
-        { id: 1, name: 'Classic Burger', description: 'Juicy beef patty with lettuce, tomato, and cheese.', price: 12.99,
-          category: 'main', image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400', featured: 1,
-          active: 1 },
-        { id: 2, name: 'Margherita Pizza', description: 'Fresh mozzarella, tomato sauce, and basil on crispy crust.',
-          price: 14.50, category: 'main',
-          image: 'https://images.unsplash.com/photo-1604382355076-af4b0eb60143?w=400', featured: 1, active: 1 },
-        { id: 3, name: 'Caesar Salad', description: 'Crisp romaine, parmesan, croutons with creamy dressing.', price: 8.99,
-          category: 'appetizer', image: 'https://images.unsplash.com/photo-1546793665-c74683f339c1?w=400', featured: 0,
-          active: 1 },
-        { id: 4, name: 'Chocolate Cake', description: 'Rich chocolate layer cake with ganache frosting.', price: 6.50,
-          category: 'dessert', image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400', featured: 1,
-          active: 1 },
-        { id: 5, name: 'Iced Latte', description: 'Smooth espresso with chilled milk over ice.', price: 4.75,
-          category: 'drink', image: 'https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=400', featured: 0,
-          active: 1 },
-        { id: 6, name: 'Spaghetti Carbonara', description: 'Creamy pasta with pancetta, egg, and parmesan.', price: 13.75,
-          category: 'main', image: 'https://images.unsplash.com/photo-1516101972485-3feef6e8f3b9?w=400', featured: 0,
-          active: 1 }
-      ];
-      setData(STORE.foods, foods);
-    }
-
-    let users = getData(STORE.users);
-    if (users.length === 0) {
-      users = [
-        { id: 1, name: 'Admin', email: 'admin@example.com', password: 'admin123', role: 'admin', address: '123 Admin St',
-          phone: '555-0000', createdAt: new Date().toISOString() }
-      ];
-      setData(STORE.users, users);
-    }
-  }
-
-  // ============================================================
-  // 3. HELPERS
-  // ============================================================
-  function formatCurrency(amount) {
-    return '$' + Number(amount).toFixed(2);
-  }
-
-  function formatDate(d) {
-    if (!d) return '—';
-    return new Date(d).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' });
-  }
-
-  function getStatusBadge(status) {
-    const map = {
-      'pending': 'status-pending',
-      'processing': 'status-processing',
-      'completed': 'status-completed',
-      'cancelled': 'status-cancelled'
-    };
-    return `<span class="status-badge ${map[status] || ''}">${status.charAt(0).toUpperCase()+status.slice(1)}</span>`;
-  }
-
-  function getCategoryLabel(cat) {
-    const map = { appetizer: 'Appetizer', main: 'Main Course', dessert: 'Dessert', drink: 'Drink' };
-    return map[cat] || cat;
-  }
-
-  function showToast(msg, type = 'info') {
-    const container = document.getElementById('toastContainer');
-    const colors = { info: '#ff6b6b', success: '#28a745', danger: '#dc3545', warning: '#ffc107' };
-    const t = document.createElement('div');
-    t.className = `toast-custom ${type}`;
-    t.innerHTML =
-      `<i class="bi bi-${type==='success'?'check-circle':type==='danger'?'x-circle':'info-circle'} me-2"></i> ${msg}`;
-    container.appendChild(t);
-    setTimeout(() => { t.style.opacity = '0';
-      setTimeout(() => t.remove(), 300); }, 3500);
-  }
-
-  // ============================================================
-  // 4. NAVIGATION
-  // ============================================================
-  let currentPage = 'home';
-
-  function navigateTo(page) {
-    document.querySelectorAll('.page-section').forEach(el => el.classList.remove('active'));
-    const target = document.getElementById(`page-${page}`);
-    if (target) target.classList.add('active');
-
-    document.querySelectorAll('.nav-link[data-page]').forEach(el => el.classList.remove('active'));
-    document.querySelectorAll(`.nav-link[data-page="${page}"]`).forEach(el => el.classList.add('active'));
-
-    currentPage = page;
-    if (page === 'home') renderFeatured();
-    if (page === 'menu') renderMenu('all');
-    if (page === 'orders') renderOrders();
-    if (page === 'profile') renderProfile();
-    if (page === 'checkout') renderCheckout();
-    if (page === 'admin') renderAdmin();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    updateAuthUI();
-  }
-
-  document.querySelectorAll('.nav-link[data-page]').forEach(el => {
-    el.addEventListener('click', (e) => {
-      e.preventDefault();
-      const page = el.dataset.page;
-      if (page === 'logout') return;
-      navigateTo(page);
-    });
-  });
-
-  // ============================================================
-  // 5. AUTH
-  // ============================================================
-  function updateAuthUI() {
-    const user = getCurrentUser();
-    const authBtns = document.getElementById('authButtons');
-    const userMenu = document.getElementById('userMenu');
-    const ordersNav = document.getElementById('ordersNav');
-    const adminNav = document.getElementById('adminNav');
-    const profileNav = document.getElementById('profileNav');
-
-    if (user) {
-      authBtns.style.display = 'none';
-      userMenu.style.display = 'flex';
-      document.getElementById('userNameDisplay').textContent = user.name;
-      document.getElementById('userAvatar').textContent = user.name.split(' ').map(n => n[0]).join('').toUpperCase();
-      ordersNav.style.display = 'block';
-      profileNav.style.display = 'block';
-      adminNav.style.display = user.role === 'admin' ? 'block' : 'none';
-    } else {
-      authBtns.style.display = 'flex';
-      userMenu.style.display = 'none';
-      ordersNav.style.display = 'none';
-      adminNav.style.display = 'none';
-      profileNav.style.display = 'none';
-      if (['orders', 'profile', 'checkout', 'admin'].includes(currentPage)) navigateTo('home');
-    }
-  }
-
-  // Login
-  document.getElementById('loginForm').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const email = document.getElementById('loginEmail').value.trim();
-    const password = document.getElementById('loginPassword').value.trim();
-    const users = getData(STORE.users);
-    const user = users.find(u => u.email === email && u.password === password);
-    if (!user) { showToast('Invalid credentials.', 'danger'); return; }
-    setCurrentUser({ id: user.id, name: user.name, email: user.email, role: user.role });
-    showToast(`Welcome back, ${user.name}!`, 'success');
-    navigateTo('home');
-  });
-
-  // Register
-  document.getElementById('registerForm').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const name = document.getElementById('regName').value.trim();
-    const email = document.getElementById('regEmail').value.trim();
-    const password = document.getElementById('regPassword').value.trim();
-    const address = document.getElementById('regAddress').value.trim();
-    const phone = document.getElementById('regPhone').value.trim();
-    if (!name || !email || !password) { showToast('All fields required.', 'danger'); return; }
-    if (password.length < 6) { showToast('Password min 6 chars.', 'danger'); return; }
-    const users = getData(STORE.users);
-    if (users.find(u => u.email === email)) { showToast('Email already used.', 'danger'); return; }
-    const newUser = {
-      id: getNextId(users),
-      name,
-      email,
-      password,
-      role: 'user',
-      address,
-      phone,
-      createdAt: new Date().toISOString()
-    };
-    users.push(newUser);
-    setData(STORE.users, users);
-    showToast('Account created! Please login.', 'success');
-    navigateTo('login');
-  });
-
-  // Profile
-  function renderProfile() {
-    const user = getCurrentUser();
-    if (!user) { navigateTo('login'); return; }
-    const users = getData(STORE.users);
-    const u = users.find(x => x.id === user.id);
-    if (!u) return;
-    document.getElementById('profileName').value = u.name;
-    document.getElementById('profileEmail').value = u.email;
-    document.getElementById('profileAddress').value = u.address || '';
-    document.getElementById('profilePhone').value = u.phone || '';
-  }
-
-  document.getElementById('profileForm').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const user = getCurrentUser();
-    if (!user) return;
-    const users = getData(STORE.users);
-    const idx = users.findIndex(u => u.id === user.id);
-    if (idx === -1) return;
-    users[idx].name = document.getElementById('profileName').value.trim();
-    users[idx].address = document.getElementById('profileAddress').value.trim();
-    users[idx].phone = document.getElementById('profilePhone').value.trim();
-    setData(STORE.users, users);
-    setCurrentUser({ id: user.id, name: users[idx].name, email: user.email, role: user.role });
-    showToast('Profile updated.', 'success');
-    updateAuthUI();
-  });
-
-  // Logout
-  function logout() {
-    localStorage.removeItem(STORE.currentUser);
-    showToast('Logged out.', 'info');
-    navigateTo('home');
-  }
-  document.getElementById('logoutBtn').addEventListener('click', (e) => { e.preventDefault();
-    logout(); });
-
-  // ============================================================
-  // 6. FOOD / MENU
-  // ============================================================
-  function getFoods() { return getData(STORE.foods); }
-
-  function saveFoods(foods) { setData(STORE.foods, foods); }
-
-  function renderFeatured() {
-    const foods = getFoods().filter(f => f.featured && f.active);
-    const container = document.getElementById('featuredItems');
-    if (foods.length === 0) { container.innerHTML =
-        '<div class="col-12"><p class="text-muted">No featured items yet.</p></div>'; return; }
-    container.innerHTML = foods.map(f => buildFoodCard(f)).join('');
-  }
-
-  function renderMenu(filter = 'all') {
-    let foods = getFoods().filter(f => f.active);
-    if (filter !== 'all') foods = foods.filter(f => f.category === filter);
-    const container = document.getElementById('menuItems');
-    if (foods.length === 0) { container.innerHTML =
-        '<div class="col-12"><p class="text-muted">No items found for this category.</p></div>'; return; }
-    container.innerHTML = foods.map(f => buildFoodCard(f)).join('');
-  }
-
-  function buildFoodCard(food) {
-    return `
-      <div class="col-md-6 col-lg-4">
-        <div class="food-card">
-          <img src="${food.image || 'https://via.placeholder.com/400x200?text=Food'}" alt="${food.name}" onerror="this.src='https://via.placeholder.com/400x200?text=Food'" />
-          <div class="card-body">
-            <div class="d-flex justify-content-between align-items-start">
-              <h5 class="card-title fw-bold">${food.name}</h5>
-              ${food.featured ? '<span class="food-badge">Featured</span>' : ''}
-            </div>
-            <p class="card-text small text-muted">${food.description || ''}</p>
-            <div class="d-flex justify-content-between align-items-center">
-              <span class="food-price">${formatCurrency(food.price)}</span>
-              <button class="btn-add-cart" data-id="${food.id}"><i class="bi bi-cart-plus"></i> Add</button>
-            </div>
-          </div>
         </div>
-      </div>
-    `;
-  }
-
-  // Category filters
-  document.querySelectorAll('#categoryFilters .filter-btn').forEach(btn => {
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('#categoryFilters .filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      renderMenu(btn.dataset.filter);
-    });
-  });
-
-  // ============================================================
-  // 7. CART
-  // ============================================================
-  function getCart() { return JSON.parse(localStorage.getItem(STORE.cart) || '[]'); }
-
-  function setCart(c) { localStorage.setItem(STORE.cart, JSON.stringify(c)); }
-
-  function addToCart(foodId) {
-    const foods = getFoods();
-    const food = foods.find(f => f.id === foodId);
-    if (!food || !food.active) { showToast('Item not available.', 'danger'); return; }
-    let cart = getCart();
-    const existing = cart.find(item => item.id === foodId);
-    if (existing) {
-      existing.quantity += 1;
-    } else {
-      cart.push({ ...food, quantity: 1 });
-    }
-    setCart(cart);
-    updateCartUI();
-    showToast(`${food.name} added to cart!`, 'success');
-  }
-
-  function removeFromCart(foodId) {
-    let cart = getCart();
-    cart = cart.filter(item => item.id !== foodId);
-    setCart(cart);
-    updateCartUI();
-  }
-
-  function updateQuantity(foodId, delta) {
-    let cart = getCart();
-    const item = cart.find(i => i.id === foodId);
-    if (!item) return;
-    item.quantity += delta;
-    if (item.quantity <= 0) {
-      removeFromCart(foodId);
-    } else {
-      setCart(cart);
-      updateCartUI();
-    }
-  }
-
-  function clearCart() {
-    if (getCart().length === 0) return;
-    if (confirm('Clear your cart?')) {
-      setCart([]);
-      updateCartUI();
-      showToast('Cart cleared.', 'info');
-    }
-  }
-
-  function updateCartUI() {
-    const cart = getCart();
-    const totalItems = cart.reduce((sum, i) => sum + i.quantity, 0);
-    document.getElementById('cartCount').textContent = totalItems;
-
-    const container = document.getElementById('cartItems');
-    if (cart.length === 0) {
-      container.innerHTML = '<p class="text-muted text-center py-4">Your cart is empty.</p>';
-      document.getElementById('cartTotalPrice').textContent = '$0.00';
-      return;
-    }
-
-    let html = '';
-    let total = 0;
-    cart.forEach(item => {
-      total += item.price * item.quantity;
-      html += `
-        <div class="cart-item">
-          <img src="${item.image || 'https://via.placeholder.com/60x60?text=Food'}" alt="${item.name}" />
-          <div class="cart-item-details">
-            <div class="cart-item-title">${item.name}</div>
-            <div class="cart-item-price">${formatCurrency(item.price)}</div>
-          </div>
-          <div>
-            <button class="quantity-btn dec-qty" data-id="${item.id}">-</button>
-            <span class="mx-2">${item.quantity}</span>
-            <button class="quantity-btn inc-qty" data-id="${item.id}">+</button>
-            <button class="btn btn-sm btn-outline-danger ms-1 remove-item" data-id="${item.id}"><i class="bi bi-trash3"></i></button>
-          </div>
-        </div>
-      `;
-    });
-    container.innerHTML = html;
-    document.getElementById('cartTotalPrice').textContent = formatCurrency(total);
-
-    document.querySelectorAll('.dec-qty').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        const id = parseInt(e.target.dataset.id);
-        updateQuantity(id, -1);
-      });
-    });
-    document.querySelectorAll('.inc-qty').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        const id = parseInt(e.target.dataset.id);
-        updateQuantity(id, 1);
-      });
-    });
-    document.querySelectorAll('.remove-item').forEach(btn => {
-      btn.addEventListener('click', (e) => {
-        const id = parseInt(e.target.closest('.remove-item').dataset.id);
-        removeFromCart(id);
-      });
-    });
-  }
-
-  // Cart modal
-  document.getElementById('cartIcon').addEventListener('click', (e) => {
-    e.preventDefault();
-    document.getElementById('cartModal').classList.toggle('active');
-  });
-  document.getElementById('closeCartBtn').addEventListener('click', () => {
-    document.getElementById('cartModal').classList.remove('active');
-  });
-  document.getElementById('clearCartBtn').addEventListener('click', clearCart);
-
-  // Add to cart delegation
-  document.addEventListener('click', (e) => {
-    const target = e.target.closest('.btn-add-cart');
-    if (target) {
-      const id = parseInt(target.dataset.id);
-      addToCart(id);
-    }
-  });
-
-  // ============================================================
-  // 8. CHECKOUT
-  // ============================================================
-  document.getElementById('checkoutBtn').addEventListener('click', () => {
-    const cart = getCart();
-    if (cart.length === 0) { showToast('Your cart is empty.', 'danger'); return; }
-    const user = getCurrentUser();
-    if (!user) { showToast('Please login to checkout.', 'danger');
-      navigateTo('login'); return; }
-    navigateTo('checkout');
-    document.getElementById('cartModal').classList.remove('active');
-  });
-
-  function renderCheckout() {
-    const cart = getCart();
-    const user = getCurrentUser();
-    if (!user || cart.length === 0) { navigateTo('menu'); return; }
-    const users = getData(STORE.users);
-    const u = users.find(x => x.id === user.id);
-    const total = cart.reduce((sum, i) => sum + i.price * i.quantity, 0);
-
-    const container = document.getElementById('checkoutContent');
-    container.innerHTML = `
-      <div class="row g-4">
-        <div class="col-md-6">
-          <h5>Order Summary</h5>
-          ${cart.map(i => `<div class="d-flex justify-content-between"><span>${i.name} × ${i.quantity}</span><span>${formatCurrency(i.price*i.quantity)}</span></div>`).join('')}
-          <hr />
-          <div class="d-flex justify-content-between fw-bold"><span>Total</span><span>${formatCurrency(total)}</span></div>
-        </div>
-        <div class="col-md-6">
-          <h5>Delivery Details</h5>
-          <form id="checkoutForm">
-            <div class="mb-3">
-              <label class="form-label">Address *</label>
-              <textarea class="form-control" id="checkoutAddress" required>${u.address || ''}</textarea>
+        <div class="container">
+            <div class="d-flex align-items-center gap-3 mb-4">
+                <h2 class="mb-0 fw-700">Featured</h2>
+                <span class="badge bg-orange rounded-pill px-3 py-2">🔥 Popular</span>
             </div>
-            <div class="mb-3">
-              <label class="form-label">Phone *</label>
-              <input type="tel" class="form-control" id="checkoutPhone" value="${u.phone || ''}" required />
-            </div>
-            <div class="mb-3">
-              <label class="form-label">Payment Method</label>
-              <select class="form-select" id="checkoutPayment">
-                <option value="cash_on_delivery">Cash on Delivery</option>
-                <option value="card">Credit Card</option>
-                <option value="paypal">PayPal</option>
-              </select>
-            </div>
-            <button type="submit" class="btn btn-primary w-100">Place Order</button>
-          </form>
+            <div class="row g-4" id="featuredItems"></div>
         </div>
-      </div>
-    `;
+    </section>
 
-    document.getElementById('checkoutForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const address = document.getElementById('checkoutAddress').value.trim();
-      const phone = document.getElementById('checkoutPhone').value.trim();
-      const payment = document.getElementById('checkoutPayment').value;
-      if (!address || !phone) { showToast('Address and phone required.', 'danger'); return; }
-
-      const orders = getData(STORE.orders);
-      const newOrder = {
-        id: getNextId(orders),
-        userId: user.id,
-        userName: user.name,
-        items: cart.map(i => ({ id: i.id, name: i.name, price: i.price, quantity: i.quantity })),
-        total: total,
-        status: 'pending',
-        paymentMethod: payment,
-        address: address,
-        phone: phone,
-        orderDate: new Date().toISOString()
-      };
-      orders.push(newOrder);
-      setData(STORE.orders, orders);
-      setCart([]);
-      updateCartUI();
-      showToast('Order placed successfully!', 'success');
-      navigateTo('orderSuccess');
-    });
-  }
-
-  // ============================================================
-  // 9. ORDERS (User)
-  // ============================================================
-  function renderOrders() {
-    const user = getCurrentUser();
-    if (!user) { navigateTo('login'); return; }
-    const orders = getData(STORE.orders).filter(o => o.userId === user.id);
-    const container = document.getElementById('ordersList');
-    if (orders.length === 0) {
-      container.innerHTML =
-        '<div class="text-center py-5"><i class="bi bi-box display-1 text-muted"></i><h4>No orders yet</h4><p class="text-muted">Start ordering from our menu.</p></div>';
-      return;
-    }
-    orders.sort((a, b) => new Date(b.orderDate) - new Date(a.orderDate));
-    let html = '';
-    orders.forEach(o => {
-      html += `
-        <div class="order-card">
-          <div class="d-flex justify-content-between align-items-start flex-wrap">
-            <div>
-              <h5 class="fw-bold">Order #${String(o.id).padStart(6,'0')}</h5>
-              <p class="text-muted small">${formatDate(o.orderDate)}</p>
+    <!-- ============================================================
+    PAGE: MENU
+    ============================================================ -->
+    <section class="page-section" id="page-menu">
+        <div class="container py-4">
+            <h2 class="fw-700 mb-3">Our Menu</h2>
+            <div class="mb-4 d-flex flex-wrap" id="categoryFilters">
+                <button class="filter-btn active" data-filter="all">All</button>
+                <button class="filter-btn" data-filter="appetizer">Appetizers</button>
+                <button class="filter-btn" data-filter="main">Main Course</button>
+                <button class="filter-btn" data-filter="dessert">Desserts</button>
+                <button class="filter-btn" data-filter="drink">Drinks</button>
             </div>
-            <div>${getStatusBadge(o.status)}</div>
-          </div>
-          <p><strong>Total:</strong> ${formatCurrency(o.total)}</p>
-          <p><strong>Payment:</strong> ${o.paymentMethod.replace('_', ' ').toUpperCase()}</p>
-          <p><strong>Delivery:</strong> ${o.address} (${o.phone})</p>
-          <div><strong>Items:</strong> ${o.items.map(i => `${i.name} × ${i.quantity}`).join(', ')}</div>
+            <div class="row g-4" id="menuItems"></div>
         </div>
-      `;
-    });
-    container.innerHTML = html;
-  }
+    </section>
 
-  // ============================================================
-  // 10. ADMIN
-  // ============================================================
-  function renderAdmin() {
-    const user = getCurrentUser();
-    if (!user || user.role !== 'admin') { navigateTo('home'); return; }
-    const foods = getFoods();
-    const users = getData(STORE.users);
-    const orders = getData(STORE.orders);
-    const revenue = orders.filter(o => o.status !== 'cancelled').reduce((sum, o) => sum + o.total, 0);
+    <!-- ============================================================
+    PAGE: ORDERS
+    ============================================================ -->
+    <section class="page-section" id="page-orders">
+        <div class="container py-4">
+            <h2 class="fw-700 mb-4"><i class="bi bi-box me-2 text-orange"></i>My Orders</h2>
+            <div id="ordersList"></div>
+        </div>
+    </section>
 
-    document.getElementById('adminStats').innerHTML = `
-      <div class="col-md-3"><div class="stat-card"><div class="stat-number">${users.length}</div><div class="stat-label">Users</div></div></div>
-      <div class="col-md-3"><div class="stat-card" style="border-left-color:#28a745;"><div class="stat-number">${foods.length}</div><div class="stat-label">Food Items</div></div></div>
-      <div class="col-md-3"><div class="stat-card" style="border-left-color:#ffc107;"><div class="stat-number">${orders.length}</div><div class="stat-label">Orders</div></div></div>
-      <div class="col-md-3"><div class="stat-card" style="border-left-color:#4f8cf7;"><div class="stat-number">${formatCurrency(revenue)}</div><div class="stat-label">Revenue</div></div></div>
-    `;
+    <!-- ============================================================
+    PAGE: PROFILE
+    ============================================================ -->
+    <section class="page-section" id="page-profile">
+        <div class="container py-4">
+            <div class="auth-card card">
+                <div class="card-body">
+                    <h3 class="fw-700 text-center mb-4"><i class="bi bi-person-circle me-2 text-orange"></i>My Profile</h3>
+                    <form id="profileForm">
+                        <div class="mb-3">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="profileName" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" id="profileEmail" disabled />
+                            <small class="text-muted">Email cannot be changed.</small>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Address</label>
+                            <textarea class="form-control" id="profileAddress" rows="2" placeholder="Your delivery address"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Phone</label>
+                            <input type="tel" class="form-control" id="profilePhone" placeholder="Phone number" />
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100"><i class="bi bi-check2 me-2"></i>Update Profile</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
 
-    // Default: show food management
-    showAdminSection('food');
-  }
+    <!-- ============================================================
+    PAGE: LOGIN
+    ============================================================ -->
+    <section class="page-section" id="page-login">
+        <div class="container py-5">
+            <div class="auth-card card">
+                <div class="card-body">
+                    <h3 class="fw-700 text-center mb-4">Welcome Back</h3>
+                    <form id="loginForm">
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" id="loginEmail" placeholder="you@example.com" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-control" id="loginPassword" placeholder="••••••••" required />
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100"><i class="bi bi-box-arrow-in-right me-2"></i>Sign In</button>
+                    </form>
+                    <p class="text-center mt-3 mb-0">Don't have an account? <a href="#" data-page="register" class="auth-link">Register</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-  let currentAdminSection = 'food';
+    <!-- ============================================================
+    PAGE: REGISTER
+    ============================================================ -->
+    <section class="page-section" id="page-register">
+        <div class="container py-5">
+            <div class="auth-card card">
+                <div class="card-body">
+                    <h3 class="fw-700 text-center mb-4">Create Account</h3>
+                    <form id="registerForm">
+                        <div class="mb-3">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" class="form-control" id="regName" placeholder="John Doe" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Email</label>
+                            <input type="email" class="form-control" id="regEmail" placeholder="you@example.com" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Password</label>
+                            <input type="password" class="form-control" id="regPassword" placeholder="Min 6 characters" required />
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Address</label>
+                            <textarea class="form-control" id="regAddress" rows="2" placeholder="Delivery address"></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Phone</label>
+                            <input type="tel" class="form-control" id="regPhone" placeholder="Phone number" />
+                        </div>
+                        <button type="submit" class="btn btn-primary w-100"><i class="bi bi-person-plus me-2"></i>Create Account</button>
+                    </form>
+                    <p class="text-center mt-3 mb-0">Already a member? <a href="#" data-page="login" class="auth-link">Login</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
 
-  function showAdminSection(section) {
-    currentAdminSection = section;
-    document.getElementById('adminFoodSection').style.display = section === 'food' ? 'block' : 'none';
-    document.getElementById('adminOrdersSection').style.display = section === 'orders' ? 'block' : 'none';
-    document.getElementById('adminUsersSection').style.display = section === 'users' ? 'block' : 'none';
+    <!-- ============================================================
+    PAGE: CHECKOUT
+    ============================================================ -->
+    <section class="page-section" id="page-checkout">
+        <div class="container py-4">
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="card border-0 shadow-sm rounded-4">
+                        <div class="card-body p-4 p-md-5">
+                            <h3 class="fw-700 mb-4"><i class="bi bi-credit-card me-2 text-orange"></i>Checkout</h3>
+                            <div id="checkoutContent"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
 
-    if (section === 'food') renderAdminFood();
-    if (section === 'orders') renderAdminOrders();
-    if (section === 'users') renderAdminUsers();
-  }
+    <!-- ============================================================
+    PAGE: ORDER SUCCESS
+    ============================================================ -->
+    <section class="page-section" id="page-orderSuccess">
+        <div class="container py-5 text-center">
+            <div class="card border-0 shadow-sm rounded-4 p-5" style="max-width:520px;margin:0 auto;">
+                <i class="bi bi-check-circle-fill text-success display-1"></i>
+                <h2 class="mt-3 fw-700">Order Placed!</h2>
+                <p class="lead">Thank you for your order. You can track it in your orders.</p>
+                <a href="#" data-page="orders" class="btn btn-primary rounded-pill px-5 py-3"><i class="bi bi-box me-2"></i>View My Orders</a>
+            </div>
+        </div>
+    </section>
 
-  // ----- ADMIN: FOOD -----
-  function renderAdminFood() {
-    const foods = getFoods();
-    const tbody = document.getElementById('foodTableBody');
-    if (foods.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="7" class="text-center text-muted">No food items.</td></tr>';
-      return;
-    }
-    let html = '';
-    foods.forEach(f => {
-      html += `
-        <tr>
-          <td><img src="${f.image || 'https://via.placeholder.com/50x50?text=Food'}" width="50" height="50" style="object-fit:cover;border-radius:8px;" /></td>
-          <td><strong>${f.name}</strong></td>
-          <td>${formatCurrency(f.price)}</td>
-          <td>${getCategoryLabel(f.category)}</td>
-          <td>${f.featured ? '✅' : '❌'}</td>
-          <td>${f.active ? '✅' : '❌'}</td>
-          <td>
-            <button class="btn btn-sm btn-outline-primary" onclick="editFood(${f.id})"><i class="bi bi-pencil"></i></button>
-            <button class="btn btn-sm btn-outline-danger" onclick="deleteFood(${f.id})"><i class="bi bi-trash3"></i></button>
-          </td>
-        </tr>
-      `;
-    });
-    tbody.innerHTML = html;
-  }
+    <!-- ============================================================
+    PAGE: ADMIN
+    ============================================================ -->
+    <section class="page-section" id="page-admin">
+        <div class="container py-4">
+            <h2 class="fw-700 mb-4"><i class="bi bi-speedometer2 me-2 text-orange"></i>Admin Dashboard</h2>
 
-  function openFoodForm(data = null) {
-    const container = document.getElementById('foodFormContainer');
-    container.style.display = 'block';
-    document.getElementById('foodFormTitle').textContent = data ? 'Edit Food' : 'Add Food';
-    document.getElementById('foodFormId').value = data ? data.id : '';
-    document.getElementById('foodFormName').value = data ? data.name : '';
-    document.getElementById('foodFormPrice').value = data ? data.price : '';
-    document.getElementById('foodFormCategory').value = data ? data.category : 'main';
-    document.getElementById('foodFormImage').value = data ? data.image : '';
-    document.getElementById('foodFormDesc').value = data ? data.description : '';
-    document.getElementById('foodFormFeatured').checked = data ? data.featured : false;
-    document.getElementById('foodFormActive').checked = data ? data.active : true;
-    container.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }
+            <!-- Stats -->
+            <div class="row g-4 mb-4" id="adminStats"></div>
 
-  function closeFoodForm() {
-    document.getElementById('foodFormContainer').style.display = 'none';
-  }
+            <!-- Admin links -->
+            <div class="row g-4 mb-4">
+                <div class="col-md-4"><a href="#" class="admin-link-card" data-admin-section="food"><i class="bi bi-egg-fried"></i><h5>Manage Food</h5></a></div>
+                <div class="col-md-4"><a href="#" class="admin-link-card" data-admin-section="orders"><i class="bi bi-list-ul"></i><h5>Manage Orders</h5></a></div>
+                <div class="col-md-4"><a href="#" class="admin-link-card" data-admin-section="users"><i class="bi bi-people"></i><h5>Manage Users</h5></a></div>
+            </div>
 
-  function editFood(id) {
-    const foods = getFoods();
-    const f = foods.find(x => x.id === id);
-    if (f) openFoodForm(f);
-  }
+            <!-- Admin sections -->
+            <div id="adminFoodSection" class="admin-section" style="display:none;">
+                <div class="d-flex flex-wrap justify-content-between align-items-center mb-3 gap-2">
+                    <h4 class="mb-0 fw-700"><i class="bi bi-egg-fried me-2 text-orange"></i>Food Items</h4>
+                    <button class="btn btn-primary rounded-pill px-4" onclick="openFoodForm()"><i class="bi bi-plus me-1"></i>Add Food</button>
+                </div>
+                <div class="table-responsive">
+                    <table class="table table-admin table-hover" id="foodTable">
+                        <thead><tr><th>Image</th><th>Name</th><th>Price</th><th>Category</th><th>Featured</th><th>Active</th><th>Actions</th></tr></thead>
+                        <tbody id="foodTableBody"></tbody>
+                    </table>
+                </div>
+                <!-- Food Form -->
+                <div class="food-form-container" id="foodFormContainer" style="display:none;">
+                    <h5 id="foodFormTitle" class="fw-700 mb-3">Add Food</h5>
+                    <form id="foodForm">
+                        <input type="hidden" id="foodFormId" />
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-600">Name *</label>
+                                <input type="text" class="form-control" id="foodFormName" placeholder="e.g. Classic Burger" required />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-600">Price ($) *</label>
+                                <input type="number" class="form-control" id="foodFormPrice" step="0.01" placeholder="12.99" required />
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-600">Category</label>
+                                <select class="form-select" id="foodFormCategory">
+                                    <option value="appetizer">Appetizer</option>
+                                    <option value="main" selected>Main Course</option>
+                                    <option value="dessert">Dessert</option>
+                                    <option value="drink">Drink</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-600">Image URL</label>
+                                <input type="text" class="form-control" id="foodFormImage" placeholder="https://... or leave empty" />
+                            </div>
+                            <div class="col-md-12">
+                                <label class="form-label fw-600">Description</label>
+                                <textarea class="form-control" id="foodFormDesc" rows="2" placeholder="Brief description"></textarea>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-check"><input class="form-check-input" type="checkbox" id="foodFormFeatured" /> <label class="form-check-label fw-500">Featured</label></div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-check"><input class="form-check-input" type="checkbox" id="foodFormActive" checked /> <label class="form-check-label fw-500">Active</label></div>
+                            </div>
+                            <div class="col-12 d-flex gap-2 flex-wrap">
+                                <button type="submit" class="btn btn-primary rounded-pill px-5"><i class="bi bi-check2 me-1"></i>Save</button>
+                                <button type="button" class="btn btn-secondary rounded-pill px-4" onclick="closeFoodForm()">Cancel</button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
 
-  function deleteFood(id) {
-    if (!confirm('Delete this food item?')) return;
-    let foods = getFoods();
-    foods = foods.filter(f => f.id !== id);
-    saveFoods(foods);
-    renderAdminFood();
-    showToast('Food deleted.', 'info');
-  }
+            <div id="adminOrdersSection" class="admin-section" style="display:none;">
+                <h4 class="fw-700 mb-3"><i class="bi bi-list-ul me-2 text-orange"></i>All Orders</h4>
+                <div class="table-responsive">
+                    <table class="table table-admin table-hover" id="adminOrdersTable">
+                        <thead><tr><th>Order #</th><th>Customer</th><th>Total</th><th>Status</th><th>Payment</th><th>Date</th><th>Actions</th></tr></thead>
+                        <tbody id="adminOrdersBody"></tbody>
+                    </table>
+                </div>
+            </div>
 
-  document.getElementById('foodForm').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const id = document.getElementById('foodFormId').value;
-    const name = document.getElementById('foodFormName').value.trim();
-    const price = parseFloat(document.getElementById('foodFormPrice').value);
-    const category = document.getElementById('foodFormCategory').value;
-    const image = document.getElementById('foodFormImage').value.trim();
-    const description = document.getElementById('foodFormDesc').value.trim();
-    const featured = document.getElementById('foodFormFeatured').checked;
-    const active = document.getElementById('foodFormActive').checked;
+            <div id="adminUsersSection" class="admin-section" style="display:none;">
+                <h4 class="fw-700 mb-3"><i class="bi bi-people me-2 text-orange"></i>Users</h4>
+                <div class="table-responsive">
+                    <table class="table table-admin table-hover" id="adminUsersTable">
+                        <thead><tr><th>ID</th><th>Name</th><th>Email</th><th>Phone</th><th>Role</th><th>Actions</th></tr></thead>
+                        <tbody id="adminUsersBody"></tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
 
-    if (!name || isNaN(price)) { showToast('Name and price required.', 'danger'); return; }
+    <!-- ============================================================
+    CART MODAL (slide-in)
+    ============================================================ -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-header">
+            <h5><i class="bi bi-cart3 me-2 text-orange"></i>Your Cart</h5>
+            <button class="btn-close-cart" id="closeCartBtn"><i class="bi bi-x-lg"></i></button>
+        </div>
+        <div class="cart-items-scroll" id="cartItems"></div>
+        <div class="cart-footer">
+            <div class="d-flex justify-content-between cart-total mb-3">
+                <span>Total</span>
+                <span id="cartTotalPrice">$0.00</span>
+            </div>
+            <button class="btn-checkout-cart mb-2" id="checkoutBtn"><i class="bi bi-arrow-right me-2"></i>Proceed to Checkout</button>
+            <button class="btn-clear-cart" id="clearCartBtn"><i class="bi bi-trash3 me-1"></i>Clear Cart</button>
+        </div>
+    </div>
 
-    let foods = getFoods();
-    if (id) {
-      const idx = foods.findIndex(f => f.id === parseInt(id));
-      if (idx === -1) { showToast('Food not found.', 'danger'); return; }
-      foods[idx] = { ...foods[idx], name, price, category, image, description, featured, active };
-    } else {
-      const newFood = { id: getNextId(foods), name, price, category, image, description, featured, active };
-      foods.push(newFood);
-    }
-    saveFoods(foods);
-    closeFoodForm();
-    renderAdminFood();
-    showToast(id ? 'Food updated.' : 'Food added.', 'success');
-  });
+    <!-- ============================================================
+    FOOTER
+    ============================================================ -->
+    <footer class="bg-dark text-light py-4 mt-5" style="background:#0f172a !important;">
+        <div class="container text-center">
+            <p class="mb-0 opacity-75 small">&copy; 2026 FoodOrder. All rights reserved. Made with <i class="bi bi-heart-fill text-orange"></i></p>
+        </div>
+    </footer>
 
-  // ----- ADMIN: ORDERS -----
-  function renderAdminOrders() {
-    const orders = getData(STORE.orders);
-    const users = getData(STORE.users);
-    const tbody = document.getElementById('adminOrdersBody');
-    if (orders.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="7" class="text-center text-muted">No orders.</td></tr>';
-      return;
-    }
-    orders.sort((a, b) => new Date(b.orderDate) - new Date(a.orderDate));
-    let html = '';
-    orders.forEach(o => {
-      const customer = users.find(u => u.id === o.userId);
-      html += `
-        <tr>
-          <td>#${String(o.id).padStart(6,'0')}</td>
-          <td>${customer ? customer.name : 'Unknown'}</td>
-          <td>${formatCurrency(o.total)}</td>
-          <td>${getStatusBadge(o.status)}</td>
-          <td>${o.paymentMethod.replace('_', ' ').toUpperCase()}</td>
-          <td>${formatDate(o.orderDate)}</td>
-          <td>
-            <select class="form-select form-select-sm" onchange="updateOrderStatus(${o.id}, this.value)" style="width:140px;display:inline-block;">
-              <option value="pending" ${o.status==='pending'?'selected':''}>Pending</option>
-              <option value="processing" ${o.status==='processing'?'selected':''}>Processing</option>
-              <option value="completed" ${o.status==='completed'?'selected':''}>Completed</option>
-              <option value="cancelled" ${o.status==='cancelled'?'selected':''}>Cancelled</option>
-            </select>
-          </td>
-        </tr>
-      `;
-    });
-    tbody.innerHTML = html;
-  }
+    <!-- ============================================================
+    BOOTSTRAP JS
+    ============================================================ -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js">
+    </script>
 
-  function updateOrderStatus(orderId, status) {
-    let orders = getData(STORE.orders);
-    const idx = orders.findIndex(o => o.id === orderId);
-    if (idx === -1) return;
-    orders[idx].status = status;
-    setData(STORE.orders, orders);
-    showToast(`Order #${String(orderId).padStart(6,'0')} updated to ${status}.`, 'success');
-    renderAdminOrders();
-  }
+    <!-- ============================================================
+    APPLICATION LOGIC
+    ============================================================ -->
+    <script>
+        // ============================================================
+        // 1. DATA LAYER
+        // ============================================================
+        const STORE = {
+            foods: 'food_data',
+            users: 'food_users',
+            orders: 'food_orders',
+            cart: 'food_cart',
+            currentUser: 'food_currentUser'
+        };
 
-  // ----- ADMIN: USERS -----
-  function renderAdminUsers() {
-    const users = getData(STORE.users);
-    const current = getCurrentUser();
-    const tbody = document.getElementById('adminUsersBody');
-    if (users.length === 0) {
-      tbody.innerHTML = '<tr><td colspan="6" class="text-center text-muted">No users.</td></tr>';
-      return;
-    }
-    let html = '';
-    users.forEach(u => {
-      const isSelf = current && u.id === current.id;
-      html += `
-        <tr>
-          <td>${u.id}</td>
-          <td><strong>${u.name}</strong></td>
-          <td>${u.email}</td>
-          <td>${u.phone || '—'}</td>
-          <td>
-            <select class="form-select form-select-sm" ${isSelf ? 'disabled' : ''} onchange="updateUserRole(${u.id}, this.value)" style="width:100px;display:inline-block;">
-              <option value="user" ${u.role==='user'?'selected':''}>User</option>
-              <option value="admin" ${u.role==='admin'?'selected':''}>Admin</option>
-            </select>
-          </td>
-          <td>
-            ${isSelf ? '<span class="text-muted">(You)</span>' : `<button class="btn btn-sm btn-outline-danger" onclick="deleteUser(${u.id})"><i class="bi bi-trash3"></i></button>`}
-          </td>
-        </tr>
-      `;
-    });
-    tbody.innerHTML = html;
-  }
+        function getData(key) {
+            try {
+                const data = localStorage.getItem(key);
+                return data ? JSON.parse(data) : [];
+            } catch { return []; }
+        }
 
-  function updateUserRole(userId, role) {
-    let users = getData(STORE.users);
-    const idx = users.findIndex(u => u.id === userId);
-    if (idx === -1) return;
-    users[idx].role = role;
-    setData(STORE.users, users);
-    showToast(`User role updated.`, 'success');
-    renderAdminUsers();
-  }
+        function setData(key, data) {
+            localStorage.setItem(key, JSON.stringify(data));
+        }
 
-  function deleteUser(userId) {
-    if (!confirm('Delete this user?')) return;
-    let users = getData(STORE.users);
-    users = users.filter(u => u.id !== userId);
-    setData(STORE.users, users);
-    showToast('User deleted.', 'info');
-    renderAdminUsers();
-  }
+        function getNextId(arr) {
+            if (!arr || arr.length === 0) return 1;
+            return Math.max(...arr.map(item => item.id || 0)) + 1;
+        }
 
-  // ============================================================
-  // 11. INIT
-  // ============================================================
-  function init() {
-    seedData();
-    updateAuthUI();
-    renderFeatured();
-    updateCartUI();
-    // If on a protected page and not logged in, redirect
-    if (['orders', 'profile', 'checkout', 'admin'].includes(currentPage) && !getCurrentUser()) {
-      navigateTo('home');
-    }
-    // If admin page and not admin, redirect
-    if (currentPage === 'admin') {
-      const user = getCurrentUser();
-      if (!user || user.role !== 'admin') navigateTo('home');
-    }
-  }
+        function getCurrentUser() {
+            try {
+                const user = localStorage.getItem(STORE.currentUser);
+                return user ? JSON.parse(user) : null;
+            } catch { return null; }
+        }
 
-  // Re-run init on page load
-  window.onload = init;
-</script>
+        function setCurrentUser(user) {
+            localStorage.setItem(STORE.currentUser, JSON.stringify(user));
+        }
+
+        function clearCurrentUser() {
+            localStorage.removeItem(STORE.currentUser);
+        }
+
+        // ============================================================
+        // 2. SEED DATA
+        // ============================================================
+        function seedData() {
+            let foods = getData(STORE.foods);
+            if (foods.length === 0) {
+                foods = [
+                    { id: 1, name: 'Classic Burger', description: 'Juicy beef patty with lettuce, tomato, and cheese.',
+                        price: 12.99, category: 'main',
+                        image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=400&h=300&fit=crop',
+                        featured: true, active: true },
+                    { id: 2, name: 'Margherita Pizza', description: 'Fresh mozzarella, tomato sauce, and basil.',
+                        price: 14.50, category: 'main',
+                        image: 'https://images.unsplash.com/photo-1604382355076-af4b0eb60143?w=400&h=300&fit=crop',
+                        featured: true, active: true },
+                    { id: 3, name: 'Caesar Salad', description: 'Crisp romaine, parmesan, croutons with creamy dressing.',
+                        price: 8.99, category: 'appetizer',
+                        image: 'https://images.unsplash.com/photo-1546793665-c74683f339c1?w=400&h=300&fit=crop',
+                        featured: false, active: true },
+                    { id: 4, name: 'Chocolate Cake', description: 'Rich chocolate layer cake with ganache frosting.',
+                        price: 6.50, category: 'dessert',
+                        image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=400&h=300&fit=crop',
+                        featured: true, active: true },
+                    { id: 5, name: 'Iced Latte', description: 'Smooth espresso with chilled milk over ice.', price: 4.75,
+                        category: 'drink',
+                        image: 'https://images.unsplash.com/photo-1517701604599-bb29b565090c?w=400&h=300&fit=crop',
+                        featured: false, active: true },
+                    { id: 6, name: 'Spaghetti Carbonara', description: 'Creamy pasta with pancetta, egg, and parmesan.',
+                        price: 13.75, category: 'main',
+                        image: 'https://images.unsplash.com/photo-1516101972485-3feef6e8f3b9?w=400&h=300&fit=crop',
+                        featured: false, active: true }
+                ];
+                setData(STORE.foods, foods);
+            }
+
+            let users = getData(STORE.users);
+            if (users.length === 0) {
+                users = [
+                    { id: 1, name: 'Admin', email: 'admin@example.com', password: 'admin123', role: 'admin',
+                        address: '123 Admin St, New York', phone: '555-0001', createdAt: new Date().toISOString() }
+                ];
+                setData(STORE.users, users);
+            }
+        }
+
+        // ============================================================
+        // 3. HELPERS
+        // ============================================================
+        function formatCurrency(amount) {
+            return '$' + Number(amount).toFixed(2);
+        }
+
+        function formatDate(d) {
+            if (!d) return '—';
+            try { return new Date(d).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' }); } catch
+            { return '—'; }
+        }
+
+        function formatDateTime(d) {
+            if (!d) return '—';
+            try { return new Date(d).toLocaleString('en-US', { year: 'numeric', month: 'short', day: 'numeric',
+                    hour: '2-digit', minute: '2-digit' }); } catch { return '—'; }
+        }
+
+        function getStatusBadge(status) {
+            const map = {
+                'pending': 'status-pending',
+                'processing': 'status-processing',
+                'completed': 'status-completed',
+                'cancelled': 'status-cancelled'
+            };
+            const label = status ? status.charAt(0).toUpperCase() + status.slice(1) : 'Pending';
+            return `<span class="status-badge ${map[status] || 'status-pending'}">${label}</span>`;
+        }
+
+        function getCategoryLabel(cat) {
+            const map = { appetizer: 'Appetizer', main: 'Main Course', dessert: 'Dessert', drink: 'Drink' };
+            return map[cat] || cat;
+        }
+
+        function getFoods() { return getData(STORE.foods); }
+
+        function saveFoods(foods) { setData(STORE.foods, foods); }
+
+        function getCart() { return JSON.parse(localStorage.getItem(STORE.cart) || '[]'); }
+
+        function setCart(c) { localStorage.setItem(STORE.cart, JSON.stringify(c)); }
+
+        // ============================================================
+        // 4. TOAST SYSTEM
+        // ============================================================
+        function showToast(msg, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const iconMap = {
+                info: 'bi-info-circle',
+                success: 'bi-check-circle',
+                danger: 'bi-x-circle',
+                warning: 'bi-exclamation-triangle'
+            };
+            const colorMap = {
+                info: '#f97316',
+                success: '#22c55e',
+                danger: '#ef4444',
+                warning: '#f59e0b'
+            };
+            const t = document.createElement('div');
+            t.className = `toast-custom ${type}`;
+            t.style.borderLeftColor = colorMap[type] || '#f97316';
+            t.innerHTML =
+                `<i class="bi ${iconMap[type] || 'bi-info-circle'}" style="color:${colorMap[type] || '#f97316'}"></i> ${msg}`;
+            container.appendChild(t);
+            setTimeout(() => {
+                t.classList.add('removing');
+                setTimeout(() => t.remove(), 350);
+            }, 3800);
+        }
+
+        // ============================================================
+        // 5. NAVIGATION
+        // ============================================================
+        let currentPage = 'home';
+
+        function navigateTo(page) {
+            // Hide all sections
+            document.querySelectorAll('.page-section').forEach(el => el.classList.remove('active'));
+
+            // Show target
+            const target = document.getElementById(`page-${page}`);
+            if (target) target.classList.add('active');
+
+            // Update nav links
+            document.querySelectorAll('.navbar .nav-link[data-page]').forEach(el => el.classList.remove('active'));
+            document.querySelectorAll(`.navbar .nav-link[data-page="${page}"]`).forEach(el => el.classList.add('active'));
+
+            currentPage = page;
+
+            // Render content
+            if (page === 'home') renderFeatured();
+            if (page === 'menu') renderMenu(currentFilter || 'all');
+            if (page === 'orders') renderOrders();
+            if (page === 'profile') renderProfile();
+            if (page === 'checkout') renderCheckout();
+            if (page === 'admin') renderAdmin();
+
+            updateAuthUI();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Nav link clicks
+        document.querySelectorAll('.navbar .nav-link[data-page]').forEach(el => {
+            el.addEventListener('click', (e) => {
+                e.preventDefault();
+                const page = el.dataset.page;
+                if (page === 'logout') return;
+                navigateTo(page);
+            });
+        });
+
+        // Also handle data-page links outside navbar (e.g., hero button, auth links)
+        document.addEventListener('click', (e) => {
+            const link = e.target.closest('[data-page]');
+            if (link && !link.closest('.navbar')) {
+                const page = link.dataset.page;
+                if (page && page !== 'logout') {
+                    e.preventDefault();
+                    navigateTo(page);
+                }
+            }
+        });
+
+        // ============================================================
+        // 6. AUTH
+        // ============================================================
+        function updateAuthUI() {
+            const user = getCurrentUser();
+            const authBtns = document.getElementById('authButtons');
+            const userMenu = document.getElementById('userMenu');
+            const ordersNav = document.getElementById('ordersNav');
+            const adminNav = document.getElementById('adminNav');
+            const profileNav = document.getElementById('profileNav');
+
+            if (user) {
+                authBtns.style.display = 'none';
+                userMenu.style.display = 'flex';
+                document.getElementById('userNameDisplay').textContent = user.name || 'User';
+                const initials = (user.name || 'U').split(' ').map(n => n[0]).join('').toUpperCase().slice(0, 2);
+                document.getElementById('userAvatar').textContent = initials;
+                ordersNav.style.display = 'block';
+                profileNav.style.display = 'block';
+                adminNav.style.display = user.role === 'admin' ? 'block' : 'none';
+            } else {
+                authBtns.style.display = 'flex';
+                userMenu.style.display = 'none';
+                ordersNav.style.display = 'none';
+                adminNav.style.display = 'none';
+                profileNav.style.display = 'none';
+                // Redirect if on protected page
+                if (['orders', 'profile', 'checkout', 'admin'].includes(currentPage)) {
+                    navigateTo('home');
+                }
+            }
+        }
+
+        // Login
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const email = document.getElementById('loginEmail').value.trim();
+            const password = document.getElementById('loginPassword').value.trim();
+            const users = getData(STORE.users);
+            const user = users.find(u => u.email === email && u.password === password);
+            if (!user) { showToast('Invalid email or password.', 'danger'); return; }
+            setCurrentUser({ id: user.id, name: user.name, email: user.email, role: user.role });
+            showToast(`Welcome back, ${user.name}!`, 'success');
+            document.getElementById('loginForm').reset();
+            navigateTo('home');
+        });
+
+        // Register
+        document.getElementById('registerForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const name = document.getElementById('regName').value.trim();
+            const email = document.getElementById('regEmail').value.trim();
+            const password = document.getElementById('regPassword').value.trim();
+            const address = document.getElementById('regAddress').value.trim();
+            const phone = document.getElementById('regPhone').value.trim();
+
+            if (!name || !email || !password) { showToast('Please fill in all required fields.', 'danger'); return; }
+            if (password.length < 6) { showToast('Password must be at least 6 characters.', 'danger'); return; }
+
+            const users = getData(STORE.users);
+            if (users.find(u => u.email === email)) { showToast('Email already registered.', 'danger'); return; }
+
+            const newUser = {
+                id: getNextId(users),
+                name,
+                email,
+                password,
+                role: 'user',
+                address: address || '',
+                phone: phone || '',
+                createdAt: new Date().toISOString()
+            };
+            users.push(newUser);
+            setData(STORE.users, users);
+            showToast('Account created successfully! Please login.', 'success');
+            document.getElementById('registerForm').reset();
+            navigateTo('login');
+        });
+
+        // Profile
+        function renderProfile() {
+            const user = getCurrentUser();
+            if (!user) { navigateTo('login'); return; }
+            const users = getData(STORE.users);
+            const u = users.find(x => x.id === user.id);
+            if (!u) return;
+            document.getElementById('profileName').value = u.name || '';
+            document.getElementById('profileEmail').value = u.email || '';
+            document.getElementById('profileAddress').value = u.address || '';
+            document.getElementById('profilePhone').value = u.phone || '';
+        }
+
+        document.getElementById('profileForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const user = getCurrentUser();
+            if (!user) { showToast('Please login first.', 'danger'); return; }
+            const users = getData(STORE.users);
+            const idx = users.findIndex(u => u.id === user.id);
+            if (idx === -1) { showToast('User not found.', 'danger'); return; }
+
+            users[idx].name = document.getElementById('profileName').value.trim();
+            users[idx].address = document.getElementById('profileAddress').value.trim();
+            users[idx].phone = document.getElementById('profilePhone').value.trim();
+            setData(STORE.users, users);
+            setCurrentUser({ id: user.id, name: users[idx].name, email: user.email, role: user.role });
+            showToast('Profile updated successfully.', 'success');
+            updateAuthUI();
+        });
+
+        // Logout
+        document.getElementById('logoutBtn').addEventListener('click', (e) => {
+            e.preventDefault();
+            clearCurrentUser();
+            showToast('Logged out.', 'info');
+            navigateTo('home');
+        });
+
+        // ============================================================
+        // 7. FOOD / MENU
+        // ============================================================
+        let currentFilter = 'all';
+
+        function renderFeatured() {
+            const foods = getFoods().filter(f => f.featured && f.active);
+            const container = document.getElementById('featuredItems');
+            if (foods.length === 0) {
+                container.innerHTML =
+                    `<div class="col-12"><div class="text-center py-4 text-muted"><i class="bi bi-star display-6"></i><p class="mt-2">No featured items yet.</p></div></div>`;
+                return;
+            }
+            container.innerHTML = foods.map(f => buildFoodCard(f)).join('');
+        }
+
+        function renderMenu(filter) {
+            currentFilter = filter || 'all';
+            let foods = getFoods().filter(f => f.active);
+            if (filter && filter !== 'all') foods = foods.filter(f => f.category === filter);
+
+            const container = document.getElementById('menuItems');
+            if (foods.length === 0) {
+                container.innerHTML =
+                    `<div class="col-12"><div class="text-center py-5 text-muted"><i class="bi bi-emoji-frown display-4"></i><h5 class="mt-3">No items found</h5><p>Try a different category.</p></div></div>`;
+                return;
+            }
+            container.innerHTML = foods.map(f => buildFoodCard(f)).join('');
+        }
+
+        function buildFoodCard(food) {
+            const imgSrc = food.image && food.image.trim() !== '' ?
+                food.image :
+                'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop';
+            return `
+            <div class="col-md-6 col-lg-4">
+              <div class="food-card">
+                <img src="${imgSrc}" class="card-img-top" alt="${food.name}" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=400&h=300&fit=crop'" />
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-start">
+                    <h5 class="card-title">${food.name}</h5>
+                    ${food.featured ? '<span class="food-badge">Featured</span>' : ''}
+                  </div>
+                  <p class="card-text">${food.description || ''}</p>
+                  <div class="d-flex justify-content-between align-items-center mt-auto">
+                    <span class="food-price">${formatCurrency(food.price)}</span>
+                    <button class="btn-add-cart" data-id="${food.id}"><i class="bi bi-cart-plus me-1"></i>Add</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          `;
+        }
+
+        // Category filters
+        document.querySelectorAll('#categoryFilters .filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('#categoryFilters .filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                renderMenu(btn.dataset.filter);
+            });
+        });
+
+        // Add to cart delegation (from anywhere)
+        document.addEventListener('click', (e) => {
+            const target = e.target.closest('.btn-add-cart');
+            if (target) {
+                const id = parseInt(target.dataset.id);
+                if (!isNaN(id)) addToCart(id);
+            }
+        });
+
+        // ============================================================
+        // 8. CART
+        // ============================================================
+        function addToCart(foodId) {
+            const foods = getFoods();
+            const food = foods.find(f => f.id === foodId);
+            if (!food || !food.active) { showToast('Item not available.', 'danger'); return; }
+
+            let cart = getCart();
+            const existing = cart.find(item => item.id === foodId);
+            if (existing) {
+                existing.quantity += 1;
+            } else {
+                cart.push({ id: food.id, name: food.name, price: food.price, image: food.image || '', quantity: 1 });
+            }
+            setCart(cart);
+            updateCartUI();
+            showToast(`${food.name} added to cart!`, 'success');
+        }
+
+        function removeFromCart(foodId) {
+            let cart = getCart();
+            cart = cart.filter(item => item.id !== foodId);
+            setCart(cart);
+            updateCartUI();
+        }
+
+        function updateQuantity(foodId, delta) {
+            let cart = getCart();
+            const item = cart.find(i => i.id === foodId);
+            if (!item) return;
+            item.quantity += delta;
+            if (item.quantity <= 0) {
+                removeFromCart(foodId);
+            } else {
+                setCart(cart);
+                updateCartUI();
+            }
+        }
+
+        function clearCart() {
+            const cart = getCart();
+            if (cart.length === 0) { showToast('Cart is already empty.', 'info'); return; }
+            if (confirm('Clear your cart?')) {
+                setCart([]);
+                updateCartUI();
+                showToast('Cart cleared.', 'info');
+            }
+        }
+
+        function updateCartUI() {
+            const cart = getCart();
+            const totalItems = cart.reduce((sum, i) => sum + i.quantity, 0);
+            document.getElementById('cartCount').textContent = totalItems;
+
+            const container = document.getElementById('cartItems');
+            if (cart.length === 0) {
+                container.innerHTML =
+                    `<div class="text-center py-5 text-muted"><i class="bi bi-cart3 display-5 d-block mb-3 opacity-25"></i><p>Your cart is empty.</p></div>`;
+                document.getElementById('cartTotalPrice').textContent = '$0.00';
+                return;
+            }
+
+            let html = '';
+            let total = 0;
+            cart.forEach(item => {
+                const subtotal = item.price * item.quantity;
+                total += subtotal;
+                const imgSrc = item.image && item.image.trim() !== '' ?
+                    item.image :
+                    'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=100&h=100&fit=crop';
+                html += `
+              <div class="cart-item">
+                <img src="${imgSrc}" alt="${item.name}" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=100&h=100&fit=crop'" />
+                <div class="cart-item-details">
+                  <div class="cart-item-title">${item.name}</div>
+                  <div class="cart-item-price">${formatCurrency(item.price)}</div>
+                </div>
+                <div class="d-flex align-items-center gap-1">
+                  <button class="quantity-btn dec-qty" data-id="${item.id}">−</button>
+                  <span class="qty-display">${item.quantity}</span>
+                  <button class="quantity-btn inc-qty" data-id="${item.id}">+</button>
+                  <button class="remove-item-btn" data-id="${item.id}" title="Remove"><i class="bi bi-trash3"></i></button>
+                </div>
+              </div>
+            `;
+            });
+            container.innerHTML = html;
+            document.getElementById('cartTotalPrice').textContent = formatCurrency(total);
+
+            // Event listeners for cart controls
+            container.querySelectorAll('.dec-qty').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = parseInt(btn.dataset.id);
+                    if (!isNaN(id)) updateQuantity(id, -1);
+                });
+            });
+            container.querySelectorAll('.inc-qty').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = parseInt(btn.dataset.id);
+                    if (!isNaN(id)) updateQuantity(id, 1);
+                });
+            });
+            container.querySelectorAll('.remove-item-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = parseInt(btn.dataset.id);
+                    if (!isNaN(id)) removeFromCart(id);
+                });
+            });
+        }
+
+        // Cart modal toggle
+        function toggleCart(show) {
+            const modal = document.getElementById('cartModal');
+            const overlay = document.getElementById('cartOverlay');
+            if (show === undefined) {
+                const isActive = modal.classList.contains('active');
+                modal.classList.toggle('active');
+                overlay.classList.toggle('show');
+                if (!isActive) updateCartUI();
+            } else if (show) {
+                modal.classList.add('active');
+                overlay.classList.add('show');
+                updateCartUI();
+            } else {
+                modal.classList.remove('active');
+                overlay.classList.remove('show');
+            }
+        }
+
+        document.getElementById('cartIcon').addEventListener('click', (e) => {
+            e.preventDefault();
+            toggleCart();
+        });
+
+        document.getElementById('closeCartBtn').addEventListener('click', () => toggleCart(false));
+        document.getElementById('cartOverlay').addEventListener('click', () => toggleCart(false));
+
+        document.getElementById('clearCartBtn').addEventListener('click', clearCart);
+
+        // ============================================================
+        // 9. CHECKOUT
+        // ============================================================
+        document.getElementById('checkoutBtn').addEventListener('click', () => {
+            const cart = getCart();
+            if (cart.length === 0) { showToast('Your cart is empty.', 'danger'); return; }
+            const user = getCurrentUser();
+            if (!user) { showToast('Please login to checkout.', 'danger');
+                navigateTo('login'); return; }
+            toggleCart(false);
+            navigateTo('checkout');
+        });
+
+        function renderCheckout() {
+            const cart = getCart();
+            const user = getCurrentUser();
+            if (!user || cart.length === 0) {
+                showToast('Cart is empty or you are not logged in.', 'danger');
+                navigateTo('menu');
+                return;
+            }
+
+            const users = getData(STORE.users);
+            const u = users.find(x => x.id === user.id);
+            const total = cart.reduce((sum, i) => sum + i.price * i.quantity, 0);
+
+            const container = document.getElementById('checkoutContent');
+            container.innerHTML = `
+            <div class="row g-4">
+              <div class="col-md-6">
+                <h5 class="fw-700 mb-3"><i class="bi bi-receipt me-2 text-orange"></i>Order Summary</h5>
+                <div class="bg-light rounded-3 p-3">
+                  ${cart.map(i => `<div class="checkout-summary-item"><span>${i.name} × ${i.quantity}</span><span>${formatCurrency(i.price * i.quantity)}</span></div>`).join('')}
+                  <div class="checkout-total d-flex justify-content-between"><span>Total</span><span>${formatCurrency(total)}</span></div>
+                </div>
+              </div>
+              <div class="col-md-6">
+                <h5 class="fw-700 mb-3"><i class="bi bi-truck me-2 text-orange"></i>Delivery Details</h5>
+                <form id="checkoutForm">
+                  <div class="mb-3">
+                    <label class="form-label fw-600">Delivery Address *</label>
+                    <textarea class="form-control" id="checkoutAddress" rows="2" required placeholder="Street, city, zip">${u.address || ''}</textarea>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label fw-600">Phone *</label>
+                    <input type="tel" class="form-control" id="checkoutPhone" value="${u.phone || ''}" required placeholder="Phone number" />
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label fw-600">Payment Method</label>
+                    <select class="form-select" id="checkoutPayment">
+                      <option value="cash_on_delivery">Cash on Delivery</option>
+                      <option value="credit_card">Credit Card</option>
+                      <option value="paypal">PayPal</option>
+                    </select>
+                  </div>
+                  <button type="submit" class="btn btn-primary w-100 rounded-pill py-3"><i class="bi bi-check2-circle me-2"></i>Place Order</button>
+                </form>
+              </div>
+            </div>
+          `;
+
+            document.getElementById('checkoutForm').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const address = document.getElementById('checkoutAddress').value.trim();
+                const phone = document.getElementById('checkoutPhone').value.trim();
+                const payment = document.getElementById('checkoutPayment').value;
+
+                if (!address || !phone) { showToast('Address and phone are required.', 'danger'); return; }
+
+                const orders = getData(STORE.orders);
+                const cartItems = getCart();
+                const totalAmount = cartItems.reduce((sum, i) => sum + i.price * i.quantity, 0);
+
+                const newOrder = {
+                    id: getNextId(orders),
+                    userId: user.id,
+                    userName: user.name,
+                    items: cartItems.map(i => ({ id: i.id, name: i.name, price: i.price, quantity: i.quantity })),
+                    total: totalAmount,
+                    status: 'pending',
+                    paymentMethod: payment,
+                    address: address,
+                    phone: phone,
+                    orderDate: new Date().toISOString()
+                };
+                orders.push(newOrder);
+                setData(STORE.orders, orders);
+
+                // Update user's address/phone if changed
+                const users = getData(STORE.users);
+                const ui = users.find(x => x.id === user.id);
+                if (ui) {
+                    ui.address = address;
+                    ui.phone = phone;
+                    setData(STORE.users, users);
+                }
+
+                setCart([]);
+                updateCartUI();
+                showToast('Order placed successfully! 🎉', 'success');
+                navigateTo('orderSuccess');
+            });
+        }
+
+        // ============================================================
+        // 10. ORDERS (User)
+        // ============================================================
+        function renderOrders() {
+            const user = getCurrentUser();
+            if (!user) { navigateTo('login'); return; }
+
+            const orders = getData(STORE.orders).filter(o => o.userId === user.id);
+            const container = document.getElementById('ordersList');
+
+            if (orders.length === 0) {
+                container.innerHTML = `
+              <div class="no-orders-placeholder">
+                <i class="bi bi-box"></i>
+                <h5>No orders yet</h5>
+                <p class="mb-3">Start ordering from our delicious menu.</p>
+                <a href="#" data-page="menu" class="btn btn-primary rounded-pill px-4"><i class="bi bi-arrow-right me-2"></i>Browse Menu</a>
+              </div>
+            `;
+                return;
+            }
+
+            orders.sort((a, b) => new Date(b.orderDate) - new Date(a.orderDate));
+            let html = '';
+            orders.forEach(o => {
+                html += `
+              <div class="order-card">
+                <div class="d-flex flex-wrap justify-content-between align-items-start gap-2">
+                  <div>
+                    <div class="order-id">#${String(o.id).padStart(6, '0')}</div>
+                    <div class="order-meta">${formatDateTime(o.orderDate)}</div>
+                  </div>
+                  <div>${getStatusBadge(o.status)}</div>
+                </div>
+                <div class="row mt-2 g-2">
+                  <div class="col-md-4"><strong>Total:</strong> ${formatCurrency(o.total)}</div>
+                  <div class="col-md-4"><strong>Payment:</strong> ${(o.paymentMethod || '').replace('_', ' ').toUpperCase()}</div>
+                  <div class="col-md-4"><strong>Items:</strong> ${o.items.reduce((s, i) => s + i.quantity, 0)}</div>
+                </div>
+                <div class="mt-2 text-muted small">
+                  <div><strong>Delivery:</strong> ${o.address} (${o.phone})</div>
+                  <div><strong>Items:</strong> ${o.items.map(i => `${i.name} × ${i.quantity}`).join(', ')}</div>
+                </div>
+              </div>
+            `;
+            });
+            container.innerHTML = html;
+        }
+
+        // ============================================================
+        // 11. ADMIN
+        // ============================================================
+        function renderAdmin() {
+            const user = getCurrentUser();
+            if (!user || user.role !== 'admin') { showToast('Access denied.', 'danger');
+                navigateTo('home'); return; }
+
+            const foods = getFoods();
+            const users = getData(STORE.users);
+            const orders = getData(STORE.orders);
+            const revenue = orders.filter(o => o.status !== 'cancelled').reduce((sum, o) => sum + (o.total || 0), 0);
+
+            document.getElementById('adminStats').innerHTML = `
+            <div class="col-6 col-md-3"><div class="stat-card"><div class="d-flex justify-content-between align-items-start"><div><div class="stat-number">${users.length}</div><div class="stat-label">Users</div></div><i class="bi bi-people stat-icon"></i></div></div></div>
+            <div class="col-6 col-md-3"><div class="stat-card" style="border-left-color:#22c55e;"><div class="d-flex justify-content-between align-items-start"><div><div class="stat-number">${foods.length}</div><div class="stat-label">Food Items</div></div><i class="bi bi-egg-fried stat-icon" style="color:#22c55e;"></i></div></div></div>
+            <div class="col-6 col-md-3"><div class="stat-card" style="border-left-color:#f59e0b;"><div class="d-flex justify-content-between align-items-start"><div><div class="stat-number">${orders.length}</div><div class="stat-label">Orders</div></div><i class="bi bi-list-ul stat-icon" style="color:#f59e0b;"></i></div></div></div>
+            <div class="col-6 col-md-3"><div class="stat-card" style="border-left-color:#3b82f6;"><div class="d-flex justify-content-between align-items-start"><div><div class="stat-number">${formatCurrency(revenue)}</div><div class="stat-label">Revenue</div></div><i class="bi bi-currency-dollar stat-icon" style="color:#3b82f6;"></i></div></div></div>
+          `;
+
+            // Show default section
+            showAdminSection('food');
+        }
+
+        // Admin section switching
+        document.querySelectorAll('.admin-link-card[data-admin-section]').forEach(el => {
+            el.addEventListener('click', (e) => {
+                e.preventDefault();
+                const section = el.dataset.adminSection;
+                showAdminSection(section);
+            });
+        });
+
+        let currentAdminSection = 'food';
+
+        function showAdminSection(section) {
+            currentAdminSection = section;
+            document.getElementById('adminFoodSection').style.display = section === 'food' ? 'block' : 'none';
+            document.getElementById('adminOrdersSection').style.display = section === 'orders' ? 'block' : 'none';
+            document.getElementById('adminUsersSection').style.display = section === 'users' ? 'block' : 'none';
+
+            // Highlight active link
+            document.querySelectorAll('.admin-link-card[data-admin-section]').forEach(el => {
+                el.style.borderColor = el.dataset.adminSection === section ? '#f97316' : 'transparent';
+            });
+
+            if (section === 'food') renderAdminFood();
+            if (section === 'orders') renderAdminOrders();
+            if (section === 'users') renderAdminUsers();
+        }
+
+        // ----- ADMIN: FOOD -----
+        function renderAdminFood() {
+            const foods = getFoods();
+            const tbody = document.getElementById('foodTableBody');
+            if (foods.length === 0) {
+                tbody.innerHTML =
+                    `<tr><td colspan="7" class="text-center text-muted py-4">No food items. Add one!</td></tr>`;
+                return;
+            }
+            let html = '';
+            foods.forEach(f => {
+                const imgSrc = f.image && f.image.trim() !== '' ?
+                    f.image :
+                    'https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=80&h=80&fit=crop';
+                html += `
+              <tr>
+                <td><img src="${imgSrc}" width="48" height="48" style="object-fit:cover;border-radius:8px;" onerror="this.src='https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=80&h=80&fit=crop'" /></td>
+                <td><strong>${f.name}</strong></td>
+                <td>${formatCurrency(f.price)}</td>
+                <td>${getCategoryLabel(f.category)}</td>
+                <td>${f.featured ? '✅' : '—'}</td>
+                <td>${f.active ? '✅' : '❌'}</td>
+                <td>
+                  <button class="btn btn-sm btn-outline-primary me-1 rounded-pill px-3" onclick="editFood(${f.id})"><i class="bi bi-pencil"></i></button>
+                  <button class="btn btn-sm btn-outline-danger rounded-pill px-3" onclick="deleteFood(${f.id})"><i class="bi bi-trash3"></i></button>
+                </td>
+              </tr>
+            `;
+            });
+            tbody.innerHTML = html;
+        }
+
+        function openFoodForm(data = null) {
+            const container = document.getElementById('foodFormContainer');
+            container.style.display = 'block';
+            document.getElementById('foodFormTitle').textContent = data ? 'Edit Food' : 'Add Food';
+            document.getElementById('foodFormId').value = data ? data.id : '';
+            document.getElementById('foodFormName').value = data ? data.name : '';
+            document.getElementById('foodFormPrice').value = data ? data.price : '';
+            document.getElementById('foodFormCategory').value = data ? data.category : 'main';
+            document.getElementById('foodFormImage').value = data ? data.image || '' : '';
+            document.getElementById('foodFormDesc').value = data ? data.description || '' : '';
+            document.getElementById('foodFormFeatured').checked = data ? !!data.featured : false;
+            document.getElementById('foodFormActive').checked = data ? (data.active !== false) : true;
+            container.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        window.openFoodForm = openFoodForm;
+
+        function closeFoodForm() {
+            document.getElementById('foodFormContainer').style.display = 'none';
+            document.getElementById('foodForm').reset();
+            document.getElementById('foodFormId').value = '';
+        }
+        window.closeFoodForm = closeFoodForm;
+
+        function editFood(id) {
+            const foods = getFoods();
+            const f = foods.find(x => x.id === id);
+            if (f) openFoodForm(f);
+            else showToast('Food not found.', 'danger');
+        }
+        window.editFood = editFood;
+
+        function deleteFood(id) {
+            if (!confirm('Delete this food item?')) return;
+            let foods = getFoods();
+            foods = foods.filter(f => f.id !== id);
+            saveFoods(foods);
+            renderAdminFood();
+            showToast('Food deleted.', 'info');
+        }
+        window.deleteFood = deleteFood;
+
+        document.getElementById('foodForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            const id = document.getElementById('foodFormId').value;
+            const name = document.getElementById('foodFormName').value.trim();
+            const price = parseFloat(document.getElementById('foodFormPrice').value);
+            const category = document.getElementById('foodFormCategory').value;
+            const image = document.getElementById('foodFormImage').value.trim();
+            const description = document.getElementById('foodFormDesc').value.trim();
+            const featured = document.getElementById('foodFormFeatured').checked;
+            const active = document.getElementById('foodFormActive').checked;
+
+            if (!name || isNaN(price) || price < 0) {
+                showToast('Please enter a valid name and price.', 'danger');
+                return;
+            }
+
+            let foods = getFoods();
+            if (id) {
+                const idx = foods.findIndex(f => f.id === parseInt(id));
+                if (idx === -1) { showToast('Food not found.', 'danger'); return; }
+                foods[idx] = { ...foods[idx], name, price, category, image, description, featured, active };
+                showToast('Food updated successfully.', 'success');
+            } else {
+                const newFood = { id: getNextId(foods), name, price, category, image, description, featured, active };
+                foods.push(newFood);
+                showToast('Food added successfully.', 'success');
+            }
+            saveFoods(foods);
+            closeFoodForm();
+            renderAdminFood();
+            // Also re-render menu if on menu page
+            if (currentPage === 'menu') renderMenu(currentFilter || 'all');
+            if (currentPage === 'home') renderFeatured();
+        });
+
+        // ----- ADMIN: ORDERS -----
+        function renderAdminOrders() {
+            const orders = getData(STORE.orders);
+            const users = getData(STORE.users);
+            const tbody = document.getElementById('adminOrdersBody');
+
+            if (orders.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" class="text-center text-muted py-4">No orders yet.</td></tr>`;
+                return;
+            }
+
+            orders.sort((a, b) => new Date(b.orderDate) - new Date(a.orderDate));
+            let html = '';
+            orders.forEach(o => {
+                const customer = users.find(u => u.id === o.userId);
+                html += `
+              <tr>
+                <td><strong>#${String(o.id).padStart(6, '0')}</strong></td>
+                <td>${customer ? customer.name : 'Unknown'}</td>
+                <td>${formatCurrency(o.total)}</td>
+                <td>${getStatusBadge(o.status)}</td>
+                <td>${(o.paymentMethod || '').replace('_', ' ').toUpperCase()}</td>
+                <td>${formatDate(o.orderDate)}</td>
+                <td>
+                  <select class="form-select form-select-sm" onchange="updateOrderStatus(${o.id}, this.value)" style="min-width:120px;">
+                    <option value="pending" ${o.status === 'pending' ? 'selected' : ''}>Pending</option>
+                    <option value="processing" ${o.status === 'processing' ? 'selected' : ''}>Processing</option>
+                    <option value="completed" ${o.status === 'completed' ? 'selected' : ''}>Completed</option>
+                    <option value="cancelled" ${o.status === 'cancelled' ? 'selected' : ''}>Cancelled</option>
+                  </select>
+                </td>
+              </tr>
+            `;
+            });
+            tbody.innerHTML = html;
+        }
+
+        function updateOrderStatus(orderId, status) {
+            let orders = getData(STORE.orders);
+            const idx = orders.findIndex(o => o.id === orderId);
+            if (idx === -1) { showToast('Order not found.', 'danger'); return; }
+            orders[idx].status = status;
+            setData(STORE.orders, orders);
+            showToast(`Order #${String(orderId).padStart(6, '0')} → ${status}`, 'success');
+            renderAdminOrders();
+        }
+        window.updateOrderStatus = updateOrderStatus;
+
+        // ----- ADMIN: USERS -----
+        function renderAdminUsers() {
+            const users = getData(STORE.users);
+            const current = getCurrentUser();
+            const tbody = document.getElementById('adminUsersBody');
+
+            if (users.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="6" class="text-center text-muted py-4">No users.</td></tr>`;
+                return;
+            }
+
+            let html = '';
+            users.forEach(u => {
+                const isSelf = current && u.id === current.id;
+                html += `
+              <tr>
+                <td>${u.id}</td>
+                <td><strong>${u.name}</strong></td>
+                <td>${u.email}</td>
+                <td>${u.phone || '—'}</td>
+                <td>
+                  <select class="form-select form-select-sm" ${isSelf ? 'disabled' : ''} onchange="updateUserRole(${u.id}, this.value)" style="min-width:100px;">
+                    <option value="user" ${u.role === 'user' ? 'selected' : ''}>User</option>
+                    <option value="admin" ${u.role === 'admin' ? 'selected' : ''}>Admin</option>
+                  </select>
+                </td>
+                <td>
+                  ${isSelf ? '<span class="text-muted small">(You)</span>' : `<button class="btn btn-sm btn-outline-danger rounded-pill px-3" onclick="deleteUser(${u.id})"><i class="bi bi-trash3"></i></button>`}
+                </td>
+              </tr>
+            `;
+            });
+            tbody.innerHTML = html;
+        }
+
+        function updateUserRole(userId, role) {
+            let users = getData(STORE.users);
+            const idx = users.findIndex(u => u.id === userId);
+            if (idx === -1) { showToast('User not found.', 'danger'); return; }
+            users[idx].role = role;
+            setData(STORE.users, users);
+            showToast(`User role updated to ${role}.`, 'success');
+            renderAdminUsers();
+        }
+        window.updateUserRole = updateUserRole;
+
+        function deleteUser(userId) {
+            const current = getCurrentUser();
+            if (current && current.id === userId) { showToast('You cannot delete yourself.', 'warning'); return; }
+            if (!confirm('Delete this user permanently?')) return;
+            let users = getData(STORE.users);
+            users = users.filter(u => u.id !== userId);
+            setData(STORE.users, users);
+            showToast('User deleted.', 'info');
+            renderAdminUsers();
+        }
+        window.deleteUser = deleteUser;
+
+        // ============================================================
+        // 12. INIT
+        // ============================================================
+        function init() {
+            seedData();
+            updateAuthUI();
+            renderFeatured();
+            updateCartUI();
+
+            // If on protected page without user, redirect
+            if (['orders', 'profile', 'checkout', 'admin'].includes(currentPage) && !getCurrentUser()) {
+                navigateTo('home');
+            }
+            if (currentPage === 'admin') {
+                const user = getCurrentUser();
+                if (!user || user.role !== 'admin') navigateTo('home');
+            }
+
+            // Ensure menu is rendered if on menu page
+            if (currentPage === 'menu') renderMenu('all');
+            if (currentPage === 'orders') renderOrders();
+            if (currentPage === 'profile') renderProfile();
+        }
+
+        // Handle initial page load
+        document.addEventListener('DOMContentLoaded', init);
+        // Also if window already loaded
+        if (document.readyState === 'complete' || document.readyState === 'interactive') {
+            init();
+        } else {
+            window.addEventListener('load', init);
+        }
+    </script>
 </body>
 </html>
